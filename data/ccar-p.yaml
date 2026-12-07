@@ -5,7 +5,7 @@ name: Claude Certified Architect – Professional
 issuer: Anthropic
 category: ai
 level: Professional
-badge: 'CCAR-P'
+badge: CCAR-P
 kind: exam
 confidence: source-traced
 blueprint:
@@ -428,8 +428,11 @@ sections:
       text: '**Booking gate:** every skill ticked and the end-to-end build done.'
     - id: l-resched
       text: '**Reschedule or cancel an online (OnVUE) exam up to 1 hour before, or a test-center exam up to 48 hours before.**
-        Later changes forfeit the fee. Cancelling refunds what you paid at Pearsons checkout automatically, in 7 to 10 business
-        days. Your registration name must match your ID exactly.'
+        Later changes forfeit the fee. Cancelling refunds what you paid at Pearson''s checkout automatically, in 7 to 10 business
+        days.'
+    - id: l-name
+      text: Your registration name must match your government ID **exactly**. You can correct it once yourself in your Partner
+        Academy exam profile before scheduling (for a test center, at least 24 hours ahead); after that, email certifications-support@anthropic.com.
     - id: l-retake
       text: Retakes cost the full fee, with waits of 14 / 30 / 90 days and at most 4 attempts in 12 months.
 sources:

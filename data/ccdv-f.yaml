@@ -5,7 +5,7 @@ name: Claude Certified Developer – Foundations
 issuer: Anthropic
 category: ai
 level: Foundations
-badge: 'CCDV'
+badge: CCDV
 kind: exam
 confidence: source-traced
 blueprint:
@@ -472,11 +472,11 @@ sections:
     - id: l-reg
       text: Register in the Anthropic Partner Academy, then schedule with Pearson VUE, online or at a test center.
     - id: l-name
-      text: Your registration name must match your government ID **exactly**. To fix it, email certifications-support@anthropic.com
-        before you schedule.
+      text: Your registration name must match your government ID **exactly**. You can correct it once yourself in your Partner
+        Academy exam profile before scheduling (for a test center, at least 24 hours ahead); after that, email certifications-support@anthropic.com.
     - id: l-resched
       text: '**Reschedule or cancel an online (OnVUE) exam up to 1 hour before, or a test-center exam up to 48 hours before.**
-        Later changes forfeit the fee. Cancelling refunds what you paid at Pearsons checkout automatically, in 7 to 10 business
+        Later changes forfeit the fee. Cancelling refunds what you paid at Pearson''s checkout automatically, in 7 to 10 business
         days.'
     - id: l-online
       text: Online proctoring

@@ -1,0 +1,401 @@
+# CCDV-P study tracker data. Schema: see SCHEMA.md.
+slug: ccdv-p
+code: CCDV-P
+name: Claude Certified Developer – Professional
+issuer: Anthropic
+category: ai
+level: Professional
+badge: CCDV-P
+kind: exam
+confidence: source-traced
+blueprint:
+  title: CCDV-P Exam Guide
+  version: '1.0'
+  published: November 2026
+last_checked: '2026-12-06'
+summary: 'Study plan for Anthropic''s professional developer exam on running Claude in production: all 25 skills across eight
+  weighted domains, the free prep course for each domain, a production checklist from the guide, and the exam rules.'
+snapshot:
+  title: Exam snapshot
+  items:
+  - '**70 items in 120 minutes**: 60 scored and 10 unscored, which aren''t identified'
+  - Scenario-based multiple choice and **multiple response**; each item says how many to select
+  - Scaled 100–1,000, **720 to pass**, with percent-correct by domain
+  - $175 USD, proctored by Pearson VUE online or at a test center; English or Japanese
+  - No prerequisites. CCDV-F is recommended preparation, and its scope is assumed knowledge
+  - Intended for engineers who operate Claude systems in production and have shipped at least one tool-using agent
+  - Valid 12 months; on-time renewal is a **free** online assessment
+lens:
+  title: The lens for every question
+  intro: 'From the reasoning behind the guide''s sample questions:'
+  body:
+  - Different failures need different handling. A rate limit, a length stop and a refusal are separate classes, and one retry
+    path for all of them is the bug.
+  - Don't trust a measurement you haven't calibrated. An LLM judge with position bias or poor agreement with human labels
+    shouldn't gate releases yet.
+  - When an agent has private data, untrusted input and a way to send things out, only a deterministic control outside the
+    model closes the path. A stronger prompt or more logging doesn't.
+  prompts:
+  - Which failure class is this, and what's the right response to that class?
+  - Has this signal been checked against ground truth before I act on it?
+  - Is this enforced outside the model, or am I asking the model to behave?
+domains:
+- id: 1
+  name: Advanced Agent Architecture and Orchestration
+  short: Agent architecture
+  weight: 17
+- id: 2
+  name: Production Integration, Reliability, and Knowledge Grounding
+  short: Integration & reliability
+  weight: 20
+- id: 3
+  name: Observability and Production Monitoring
+  short: Observability
+  weight: 12
+- id: 4
+  name: Advanced Debugging and Incident Response
+  short: Debugging & incidents
+  weight: 10
+- id: 5
+  name: Evaluation Engineering and Quality Assurance
+  short: Evaluation
+  weight: 12
+- id: 6
+  name: Cost and Latency Optimization at Scale
+  short: Cost & latency
+  weight: 8
+- id: 7
+  name: Runtime Guardrails and Production Security
+  short: Guardrails & security
+  weight: 11
+- id: 8
+  name: Agent Fleet Operations for Software Delivery
+  short: Coding-agent fleets
+  weight: 10
+tag_legend:
+- tag: guide
+  style: ex
+  meaning: preparation steps from section 6 of the exam guide
+- tag: added
+  style: added
+  meaning: extra hands-on practice for skills the guide doesn't give an exercise for
+- tag: optional
+  style: optional
+  meaning: not counted toward progress
+sections:
+- id: s0
+  'no': '0'
+  title: Setup
+  note: Do this first.
+  groups:
+  - items:
+    - id: e-guide
+      text: Read the full [CCDV-P Exam Guide v1.0 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf)
+        cover to cover.
+    - id: e-policies
+      text: Read the [Certification Terms and Conditions](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870634%2FCertification+Terms+and+Conditions.pdf)
+        and [Exam Policy](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870704%2FAnthropic+Certification+Exam+Policy.pdf).
+    - id: e-ccdvf
+      tag: guide
+      text: Review the [CCDV-F exam guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf).
+        This guide says its scope is assumed knowledge. The [CCDV-F tracker](https://william-herman.github.io/cert-study-trackers/ccdv-f/)
+        helps you find gaps.
+    - id: e-prep
+      text: Register for the free [CCDV-P Prep Courses](https://anthropic-partners.skilljar.com/path/claude-certified-developer-professional).
+        There's one course per domain; each domain below names its course.
+    - id: e-self
+      tag: guide
+      text: Self-assess against all 25 skills below. Mark the ones you haven't done in a production system; that's your study
+        order.
+- id: s1
+  'no': '1'
+  title: Advanced Agent Architecture and Orchestration
+  short: Agent architecture
+  domain: 1
+  note: 'Prep course: *Advanced Agent Architecture and Orchestration* (about 110 minutes).'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d1-orch
+      text: '**Multi-agent orchestration:** supervisor/worker hierarchies, parallel subagent dispatch, delegation and context-isolation
+        boundaries, inter-agent communication, and human approval flows.'
+    - id: d1-durable
+      text: '**Durable execution and state management:** session persistence, checkpointing, resumability and memory patterns
+        so long-running agents survive interruption, restart and model version changes.'
+    - id: d1-evolve
+      text: '**Architecture selection at scale:** use production cost, reliability and quality data to decide whether to move
+        a running system between workflow and agentic patterns, and set the team''s harness and framework standards.'
+    - id: d1-context
+      text: '**Context and memory architecture:** compaction and context editing, persistent memory, cache-safe instruction
+        changes mid-conversation, and tool-use techniques that keep large tool catalogs out of context.'
+  - title: Practice
+    items:
+    - id: p1-resume
+      tag: added
+      text: Kill a long-running agent mid-task and resume it from a checkpoint. Note what state you had to persist for it
+        to continue correctly.
+- id: s2
+  'no': '2'
+  title: Production Integration, Reliability, and Knowledge Grounding
+  short: Integration & reliability
+  domain: 2
+  note: 'The heaviest domain. Prep course: *Production Integration, Reliability, and Knowledge Grounding*.'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d2-resilience
+      text: '**Reliability engineering for Claude services:** retry and backoff, circuit breakers, graceful degradation, and
+        cross-model, cross-region and cross-platform fallbacks that tell rate limits, safety refusals and context-window stops
+        apart.'
+    - id: d2-scale
+      text: '**Scale and throughput management:** rate-limit strategy, queueing and backpressure, batch pipelines, multi-tenant
+        quotas and isolation, capacity planning, and finding the binding constraint.'
+    - id: d2-change
+      text: '**Production MCP and change management:** remote MCP deployment and auth, tool and schema versioning, model migration
+        testing, platform configuration parity, gateways, prompt versioning, and progressive rollout with rollback.'
+    - id: d2-retrieval
+      text: '**Retrieval and knowledge grounding at scale:** agentic search vs. RAG, chunking and embeddings, hybrid search
+        and reranking, citations, uncertainty and confidence signals, and diagnosing retrieval failures by stage.'
+  - title: Practice
+    items:
+    - id: p2-classes
+      tag: added
+      text: Write one error handler that treats a rate limit, a `max_tokens` stop and a refusal differently, and test each
+        path.
+- id: s3
+  'no': '3'
+  title: Observability and Production Monitoring
+  short: Observability
+  domain: 3
+  note: 'Prep course: *Observability and Production Monitoring*.'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d3-telemetry
+      text: '**Telemetry and instrumentation:** distributed traces for agent loops and tool calls, token and cost metrics,
+        cache diagnostics, structured log events, and content capture under privacy limits such as zero data retention.'
+    - id: d3-slo
+      text: '**Production monitoring and alerting:** define SLIs and SLOs for LLM services, build alerts and dashboards, and
+        detect quality drift, behavioral regressions and anomalous usage, including after model updates.'
+    - id: d3-cohorts
+      text: '**Trace analysis at scale:** sampling, aggregation and failure-cohort analysis to find systemic issues no single
+        trace shows.'
+  - title: Practice
+    items:
+    - id: p3-slo
+      tag: added
+      text: Write two SLOs for an agent you run (one quality, one latency or cost) and the alert that fires when each burns
+        too fast.
+- id: s4
+  'no': '4'
+  title: Advanced Debugging and Incident Response
+  short: Debugging & incidents
+  domain: 4
+  note: 'Prep course: *Advanced Debugging and Incident Response*.'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d4-diagnose
+      text: '**Complex failure diagnosis:** isolate the origin of multi-turn, multi-agent and non-deterministic failures among
+        model output, harness, tools and data, including refusals and grounding failures.'
+    - id: d4-incident
+      text: '**Incident response and learning loops:** triage, mitigate, roll back and communicate during an outage or quality
+        regression, then turn it into regression evals, monitoring coverage and a postmortem.'
+  - title: Practice
+    items:
+    - id: p4-postmortem
+      tag: added
+      text: Write a short postmortem for a real or simulated quality regression, ending with the regression eval and the monitor
+        you added.
+- id: s5
+  'no': '5'
+  title: Evaluation Engineering and Quality Assurance
+  short: Evaluation
+  domain: 5
+  note: 'Prep course: *Evaluation Engineering and Quality Assurance*.'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d5-system
+      text: '**Evaluation system design:** golden sets, regression suites, behavioral checks, CI/CD gates, retrieval precision
+        and groundedness, release criteria, and keeping suites valid against contamination, saturation and coverage gaps.'
+    - id: d5-judge
+      text: '**LLM-as-judge engineering:** calibration against human labels, rubric design, bias and position effects, inter-rater
+        reliability, and judge drift across model versions.'
+    - id: d5-online
+      text: '**Online quality measurement:** live-traffic sampling, A/B tests, feedback loops, and metrics matched to the
+        task type (extraction, generation, agentic, retrieval-grounded).'
+  - title: Practice
+    items:
+    - id: p5-calibrate
+      tag: added
+      text: Run an LLM judge twice with the answer order swapped and compare both runs with 20 human labels. Write down the
+        agreement rate before you let it gate anything.
+- id: s6
+  'no': '6'
+  title: Cost and Latency Optimization at Scale
+  short: Cost & latency
+  domain: 6
+  note: 'Prep course: *Cost and Latency Optimization at Scale*.'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d6-cost
+      text: '**Cost architecture at scale:** cost modeling and forecasting, model routing and cascades, caching strategy and
+        diagnostics, batch vs. realtime economics, and per-tenant budgets.'
+    - id: d6-latency
+      text: '**Latency engineering:** separate time-to-first-token from total latency, and use streaming, parallel tool execution,
+        cache checkpoints and effort levels to hit a target.'
+  - title: Practice
+    items:
+    - id: p6-ttft
+      tag: added
+      text: Measure time-to-first-token and total latency for one request before and after adding streaming and a cache breakpoint.
+- id: s7
+  'no': '7'
+  title: Runtime Guardrails and Production Security
+  short: Guardrails & security
+  domain: 7
+  note: 'Prep course: *Runtime Guardrails and Production Security* (about 80 minutes).'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d7-guardrails
+      text: '**Runtime guardrail systems:** input and output filtering, PII redaction, hook-based policy, destructive-action
+        prevention, sandboxed tool and web access, approval gates, refusal fallbacks, and tuning false positives and negatives.'
+    - id: d7-threats
+      text: '**Threat defense and adversarial testing:** prompt injection, tool and memory poisoning, exfiltration paths,
+        and the risky mix of private data, untrusted input and external communication; red-teaming and secure MCP configuration,
+        using the OWASP Top 10 for LLM Applications and NIST AI RMF.'
+    - id: d7-identity
+      text: '**Identity, secrets and audit at scale:** agent identity, workload identity federation instead of static API
+        keys, secrets management, least-privilege tool permissions, and audit logs of security-relevant agent actions.'
+  - title: Practice
+    items:
+    - id: p7-redteam
+      tag: added
+      text: 'Red-team one of your agents: plant an injected instruction in a document it reads, and confirm a control outside
+        the model blocks the action.'
+    - id: p7-owasp
+      tag: added
+      text: Read the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) and note which items your agent
+        is exposed to.
+- id: s8
+  'no': '8'
+  title: Agent Fleet Operations for Software Delivery
+  short: Coding-agent fleets
+  domain: 8
+  note: 'Prep course: *Agent Fleet Operations for Software Delivery*.'
+  groups:
+  - title: Skills to own
+    items:
+    - id: d8-parallel
+      text: '**Parallel agent orchestration for engineering work:** fan out across isolated worktrees, decompose tasks, plan
+        merges and conflicts, and read fleet telemetry for failure modes.'
+    - id: d8-review
+      text: '**Verification and AI code review operations:** introduce AI review in shadow mode, calibrate it against human
+        review before it gates merges, and design human oversight when generation outpaces review.'
+    - id: d8-unattended
+      text: '**Unattended and event-driven agent operations:** goal-driven, scheduled and event-driven agents (such as CI
+        incident first response) with checkpointing, notification and escalation.'
+    - id: d8-org
+      text: '**Organization-wide coding agent configuration:** managed settings and policies, MCP allowlists, telemetry, gateway
+        routing, and a quality and safety bar for sharing prompts, Skills and MCP servers.'
+  - title: Practice
+    items:
+    - id: p8-worktrees
+      tag: added
+      text: Run three coding agents in parallel on separate git worktrees for one task, then merge their work and note what
+        conflicted.
+- id: s9
+  'no': '9'
+  title: Production checklist
+  short: Production
+  note: The guide asks you to operate at least one tool-using Claude agent in production. These checkpoints cover what it
+    says that system should have.
+  groups:
+  - items:
+    - id: b-agent
+      tag: guide
+      text: A tool-using Claude agent is running in production (not only a chatbot or summarizer).
+    - id: b-trace
+      tag: guide
+      text: It has distributed tracing and cost telemetry.
+    - id: b-slo
+      tag: guide
+      text: It has SLIs and SLOs.
+    - id: b-eval
+      tag: guide
+      text: An evaluation suite gates its releases.
+    - id: b-guard
+      tag: guide
+      text: It has layered guardrails.
+    - id: b-ir
+      tag: guide
+      text: You have an incident-response and postmortem practice for it.
+    - id: b-docs
+      tag: guide
+      text: You've reviewed the official docs for the Claude API, Agent SDK, Claude Managed Agents, Claude Code (hooks, Skills,
+        plugins, headless operation) and MCP, plus how first-party API and cloud-platform deployments differ.
+- id: s10
+  'no': '10'
+  title: Readiness
+  short: Readiness
+  callout: There is no practice exam. The guide's three sample questions (section 7) are the only official practice.
+  groups:
+  - items:
+    - id: r-samples
+      tag: guide
+      text: Work the three sample questions in section 7 of the guide. For each
+      explain why every wrong option is wrong before reading the rationale.: null
+    - id: r-teach
+      text: Explain each of the 25 skills in a sentence or two, with an example from a production system, without notes.
+    - id: r-gate
+      text: '**Booking gate:** every skill ticked, the production checklist done, and the sample-question reasoning comes
+        easily.'
+- id: s11
+  'no': '11'
+  title: Exam logistics
+  short: Logistics
+  groups:
+  - items:
+    - id: l-reg
+      text: Register in the Anthropic Partner Academy, then schedule with Pearson VUE, online or at a test center. One registration
+        covers English and Japanese; you pick the language when you schedule.
+    - id: l-name
+      text: Your registration name must match your government ID **exactly**. You can correct it once yourself in your Partner
+        Academy exam profile before scheduling (for a test center, at least 24 hours ahead); after that, email certifications-support@anthropic.com.
+    - id: l-resched
+      text: '**Reschedule or cancel an online (OnVUE) exam up to 1 hour before, or a test-center exam up to 48 hours before.**
+        Later changes forfeit the fee. Cancelling refunds what you paid at Pearson''s checkout automatically, in 7 to 10 business
+        days.'
+    - id: l-online
+      text: Online proctoring
+      sub:
+      - Stay in view of the webcam for the whole session.
+      - 'Clear desk: no notes, phone, smart watch, headphones or second monitor.'
+      - Run Pearson's system test first; use a test center if a managed device blocks it.
+    - id: l-retake
+      text: Retakes
+      sub:
+      - Full fee each attempt.
+      - Waits of 14 / 30 / 90 days after the 1st / 2nd / 3rd failure.
+      - At most 4 attempts in a rolling 12 months.
+    - id: l-renew
+      text: After passing, renew before 12 months are up with the free, non-proctored assessment. If it lapses, you retake
+        the full exam at full price.
+sources:
+- title: CCDV-P certification page
+  url: https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification
+  note: format, price, languages, domain weights
+- title: CCDV-P Exam Guide v1.0 (PDF)
+  url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf
+  note: November 2026
+- title: CCDV-P Prep Courses
+  url: https://anthropic-partners.skilljar.com/path/claude-certified-developer-professional
+- title: Certification FAQ
+  url: https://anthropic-partners.skilljar.com/page/faq-certifications
+  note: retakes, renewal, eligibility
+- title: Pearson VUE – Anthropic
+  url: https://www.pearsonvue.com/us/en/anthropic.html
+  note: scheduling, system test

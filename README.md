@@ -21,6 +21,7 @@ Free, interactive study trackers for professional certifications. Each tracker i
 | [CCAR-F: Claude Certified Architect – Foundations](https://william-herman.github.io/cert-study-trackers/ccar-f/) | Anthropic | Source-traced |
 | [CCAR-P: Claude Certified Architect – Professional](https://william-herman.github.io/cert-study-trackers/ccar-p/) | Anthropic | Source-traced |
 | [CCDV-F: Claude Certified Developer – Foundations](https://william-herman.github.io/cert-study-trackers/ccdv-f/) | Anthropic | Source-traced |
+| [CCDV-P: Claude Certified Developer – Professional](https://william-herman.github.io/cert-study-trackers/ccdv-p/) | Anthropic | Source-traced |
 | [AIF-C01: AWS Certified AI Practitioner](https://william-herman.github.io/cert-study-trackers/aif-c01/) | AWS | Source-traced |
 | [GAIL: Google Cloud Certified Generative AI Leader](https://william-herman.github.io/cert-study-trackers/gail/) | Google Cloud | Source-traced |
 
@@ -33,7 +34,7 @@ Free, interactive study trackers for professional certifications. Each tracker i
 | [CC: ISC2 Certified in Cybersecurity](https://william-herman.github.io/cert-study-trackers/isc2-cc/) | ISC2 | Source-traced |
 | [CCNA: Cisco Certified Network Associate (v2.0)](https://william-herman.github.io/cert-study-trackers/ccna/) | Cisco | Source-traced |
 
-More are on the way, including CSP-PO and CCDV-P.
+More are on the way, including CSP-PO.
 
 ## How much to trust each tracker
 
