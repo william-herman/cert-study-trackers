@@ -9,78 +9,66 @@
 <meta property="og:description" content="Free interactive study trackers for professional certifications, each traced to the official exam guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 {{HEAD}}
 <style>
 {{CSS}}
 </style>
 </head>
 <body>
-<main class="wrap" id="main">
-  <div class="index-top">{{TOGGLE}}</div>
-  <div class="hero">
-    <h1><img class="logo" src="{{ICON}}" alt="" width="44" height="44">Cert Study Trackers</h1>
-    <p>Interactive checklists for professional certifications. Every item traces to the certifying body's own exam guide or requirements page, and every tracker says how far it has been validated.</p>
-    <p>Tick items as you go. Progress is saved in your browser only; nothing is sent anywhere.</p>
-    <button type="button" class="share-open" id="shareOpen">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Share my progress
+<a class="skip-link" href="#trackers">Skip to trackers</a>
+<header class="topbar" id="topbar">
+  <div class="page">
+    <a class="logo" href="./"><img src="{{ICON}}" alt="" width="28" height="28">Cert Study Trackers</a>
+    <button type="button" class="icon-btn" id="shareOpen" aria-label="Share my progress" title="Share my progress">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
     </button>
+    {{TOGGLE}}
+  </div>
+</header>
+
+<main class="page" id="main">
+  <section class="hello" aria-labelledby="hello-h">
+    <h1 id="hello-h">Study for your next certification</h1>
+    <p class="lede">Free study checklists built from each certifying body's own exam guide. Tick items as you go; your progress stays in this browser and is never sent anywhere.</p>
+    <div class="hello-actions">
+      <a class="btn primary" href="#trackers" id="helloCta">Browse trackers</a>
+      <span class="streak" id="streak" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7Z"/></svg><span></span></span>
+    </div>
+    <div class="shelf" id="shelf" aria-label="Continue studying" hidden></div>
+  </section>
+
+  <div class="toolbar" id="trackers">
+    <h2>All trackers</h2>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="q">Search trackers</label>
+      <input id="q" type="search" placeholder="Search trackers" autocomplete="off" aria-describedby="qHint">
+      <kbd id="qHint" aria-label="Press slash to search">/</kbd>
+    </div>
+  </div>
+  <div class="tabs" role="group" aria-label="Filter by field">{{TABS}}</div>
+  <div id="fields">{{CARDS}}</div>
+  <div class="empty" id="empty" hidden>
+    <p id="emptyMsg">No trackers match your search.</p>
+    <button type="button" class="btn" id="clearSearch">Clear search</button>
   </div>
 
-  <div class="resume" id="resume" hidden><span class="rlbl">Pick up where you left off</span><a id="resumeLink" href="#"><span class="rcode"></span><span class="rpct"></span></a></div>
-  <div class="tabs" role="group" aria-label="Filter by certification type">{{TABS}}</div>
-  <div class="cards" id="cards">{{CARDS}}</div>
-  <p class="cards-empty" id="empty" hidden>No trackers in this category yet. More are on the way.</p>
-  <script>
-  (function(){
-    var tabs=[].slice.call(document.querySelectorAll(".tab")), cards=[].slice.call(document.querySelectorAll(".card"));
-    function show(cat, push){
-      var n=0;
-      tabs.forEach(function(t){ t.setAttribute("aria-pressed", String(t.dataset.cat===cat)); });
-      cards.forEach(function(c){ var on = cat==="all" || c.dataset.cat===cat; c.hidden=!on; if(on) n++; });
-      document.getElementById("empty").hidden = n>0;
-      if (push) history.replaceState(null, "", cat==="all" ? location.pathname : "#"+cat);
-    }
-    tabs.forEach(function(t){ t.addEventListener("click", function(){ show(t.dataset.cat, true); }); });
-    function fromHash(){ var h=location.hash.slice(1); show(tabs.some(function(t){return t.dataset.cat===h;}) ? h : "all", false); }
-    window.addEventListener("hashchange", fromHash); fromHash();
-  })();
-  </script>
-  <script>
-  (function(){
-    var CERTS = {{SHARE_DATA}}, best = null;
-    function load(slug){ try { return JSON.parse(localStorage.getItem("cst:"+slug+":done")||"{}") || {}; } catch(e){ return {}; } }
-    CERTS.forEach(function(c){
-      var done = load(c.slug), n = 0, last = "";
-      c.ids.forEach(function(id){ if (done[id]) { n++; if (done[id] > last) last = done[id]; } });
-      var card = document.querySelector('.card[data-slug="'+c.slug+'"]'); if (!card) return;
-      var pct = Math.round(n / c.ids.length * 100), txt = card.querySelector(".ptxt");
-      card.querySelector(".pbar i").style.width = pct + "%";
-      card.querySelector(".pbar").setAttribute("aria-valuenow", pct);
-      if (n) { txt.textContent = n === c.ids.length ? "Complete: all " + n + " done" : n + " of " + c.ids.length + " done (" + pct + "%)"; txt.classList.remove("none"); }
-      if (n && n < c.ids.length && (!best || last > best.last)) best = {c: c, pct: pct, last: last};
-    });
-    if (best) {
-      var r = document.getElementById("resume"), a = document.getElementById("resumeLink");
-      a.href = best.c.slug + "/"; a.querySelector(".rcode").textContent = best.c.code + ": " + best.c.name; a.querySelector(".rpct").textContent = best.pct + "%";
-      r.hidden = false;
-    }
-  })();
-  </script>
+  <section class="band" aria-labelledby="tiers-h">
+    <h2 id="tiers-h">How much to trust each tracker</h2>
+    <p class="lede">Every tracker traces to the certifying body's official sources and says how far it has been checked.</p>
+    <ul class="tiers">
+      <li><span class="tier field-validated">{{ICON_FV}}Field-validated</span>The author passed this certification and checked the list against that experience.</li>
+      <li><span class="tier source-traced">{{ICON_ST}}Source-traced</span>Built from the official sources and not yet tested by an exam attempt. A structured reading of the blueprint.</li>
+      <li><span class="tier peer-reviewed">{{ICON_PR}}Peer-reviewed</span>Built from official sources and reviewed by someone who holds the certification.</li>
+    </ul>
+  </section>
 
-  <h2 class="section-h">How much to trust each tracker</h2>
-  <ul class="tiers">
-    <li><span class="tier field-validated">Field-validated</span>The author passed this certification and checked the list against that experience.</li>
-    <li><span class="tier source-traced">Source-traced</span>Built from the official sources and not yet tested by an exam attempt. A structured reading of the blueprint.</li>
-    <li><span class="tier peer-reviewed">Peer-reviewed</span>Built from official sources and reviewed by someone who holds the certification.</li>
-  </ul>
-
-  <section class="review" id="review" aria-labelledby="review-h">
-    <h2 class="section-h" id="review-h">Hold one of these certifications? Review its tracker</h2>
-    <p class="review-lead">Reviews from people who passed are what move a tracker to <span class="tier peer-reviewed">Peer-reviewed</span>. It takes about five minutes.</p>
+  <section class="band" id="review" aria-labelledby="review-h">
+    <h2 id="review-h">Hold one of these certifications? Review its tracker</h2>
+    <p class="lede">Reviews from people who passed are what move a tracker to peer-reviewed. It takes about five minutes.</p>
     <div class="review-grid">
-      <div class="review-ask">
+      <div class="panel">
         <h3>What we'll ask</h3>
         <ul>
           <li>Which tracker, whether you hold the certification, and when you passed</li>
@@ -89,33 +77,113 @@
           <li>What the exam emphasized (optional; topics and patterns only)</li>
           <li>Whether you'd like credit by name</li>
         </ul>
-        <p class="review-warn"><strong>Never share actual exam questions or answers.</strong> Exams are under NDA, and reviews containing exam content are deleted.</p>
+        <p class="warn"><strong>Never share actual exam questions or answers.</strong> Exams are under NDA, and reviews containing exam content are deleted.</p>
       </div>
-      <form class="review-card" id="reviewForm">
+      <form class="panel field" id="reviewForm">
         <label for="rvTracker">Which tracker are you reviewing?</label>
         <select id="rvTracker" required>{{REVIEW_OPTIONS}}</select>
-        <button type="submit" class="review-btn">Start your review</button>
-        <p class="review-note">Opens the review form on GitHub in a new tab. You'll need a free GitHub account, and reviews are public.</p>
+        <button type="submit" class="btn primary">Start your review</button>
+        <p class="note">Opens the review form on GitHub in a new tab. You'll need a free GitHub account, and reviews are public.</p>
       </form>
     </div>
   </section>
-  <script>
-  (function(){
-    var f=document.getElementById("reviewForm"), s=document.getElementById("rvTracker");
-    f.addEventListener("submit", function(e){
-      e.preventDefault();
-      var o=s.options[s.selectedIndex];
-      var u="{{REPO}}/issues/new?template=peer-review.yml&title="+encodeURIComponent("["+o.value+"] Peer review")+"&tracker="+encodeURIComponent(o.text);
-      window.open(u, "_blank", "noopener");
-    });
-  })();
-  </script>
 
-  <footer class="site-foot" style="padding-bottom:40px">
-    <p>Not affiliated with or endorsed by any certification body. Certification names are trademarks of their owners. These trackers contain no exam questions or exam content; where a tracker and the official guide disagree, the guide wins.</p>
-    <p>Content <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · code MIT · <a href="{{REPO}}" target="_blank" rel="noopener">Source on GitHub</a> · <a href="{{REPO}}/issues/new?template=outdated-content.md" target="_blank" rel="noopener">Report outdated content</a> · <a href="#review">Become a peer reviewer</a></p>
+  <footer class="site-foot">
+    <p>Not affiliated with or endorsed by any certification body. Certification names are trademarks of their owners, and card designs are original artwork inspired by each issuer's colors. These trackers contain no exam questions or exam content; where a tracker and the official guide disagree, the guide wins.</p>
+    <p>Content <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, code MIT. <a href="{{REPO}}" target="_blank" rel="noopener">Source on GitHub</a>. <a href="{{REPO}}/issues/new?template=outdated-content.md" target="_blank" rel="noopener">Report outdated content</a>.</p>
   </footer>
 </main>
+
+<script>
+(function(){
+  var CERTS = {{SHARE_DATA}};
+  var bar = document.getElementById("topbar");
+  addEventListener("scroll", function(){ bar.classList.toggle("scrolled", scrollY > 8); }, {passive: true});
+
+  // ---------- Progress from this browser's ticks (old ids carried over via `repl`) ----------
+  function load(c){
+    var d = {};
+    try { d = JSON.parse(localStorage.getItem("cst:" + c.slug + ":done") || "{}") || {}; } catch(e){}
+    Object.keys(c.repl || {}).forEach(function(n){
+      var olds = c.repl[n];
+      if (!d[n] && olds.length && olds.every(function(o){ return d[o]; })) d[n] = olds.map(function(o){ return d[o]; }).sort().pop();
+    });
+    return d;
+  }
+  var dayKey = function(iso){ var d = new Date(iso); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  var days = {}, started = [];
+  CERTS.forEach(function(c){
+    var done = load(c), n = 0, last = "", next = null;
+    c.ids.forEach(function(id){ if (done[id]) { n++; days[dayKey(done[id])] = 1; if (done[id] > last) last = done[id]; } else if (!next) next = id; });
+    var card = document.querySelector('.card[data-slug="' + c.slug + '"]'); if (!card) return;
+    var pct = c.ids.length ? Math.round(n / c.ids.length * 100) : 0, prog = card.querySelector(".prog"), txt = card.querySelector(".ptxt");
+    card.querySelector(".track i").style.setProperty("--f", pct / 100);
+    card.querySelector(".track").setAttribute("aria-valuenow", pct);
+    if (n) { prog.classList.add(n === c.ids.length ? "full" : "on"); txt.textContent = n === c.ids.length ? "Complete" : pct + "% done"; }
+    if (n && n < c.ids.length) started.push({c: c, pct: pct, last: last, next: next});
+  });
+
+  // Streak: consecutive days with at least one tick, ending today or yesterday.
+  function streak(){
+    var s = 0, d = new Date(); if (!days[dayKey(d.toISOString())]) d.setDate(d.getDate() - 1);
+    while (days[dayKey(d.toISOString())]) { s++; d.setDate(d.getDate() - 1); }
+    return s;
+  }
+  var st = streak(), week = 0;
+  for (var i = 0; i < 7; i++) { var d = new Date(); d.setDate(d.getDate() - i); if (days[dayKey(d.toISOString())]) week++; }
+  if (st >= 2 || week) {
+    var el = document.getElementById("streak");
+    el.querySelector("span").textContent = st >= 2 ? st + "-day study streak" : "You studied on " + week + (week === 1 ? " day" : " days") + " this week";
+    el.hidden = false;
+  }
+
+  if (started.length) {
+    document.getElementById("hello-h").textContent = "Welcome back";
+    var cta = document.getElementById("helloCta"); cta.textContent = "Browse all trackers"; cta.className = "btn";
+    started.sort(function(a, b){ return a.last < b.last ? 1 : -1; });
+    var shelf = document.getElementById("shelf");
+    shelf.innerHTML = started.slice(0, 3).map(function(s){
+      var label = s.c.itemText && s.next ? s.c.itemText[s.next] : "";
+      return '<a class="cont" href="' + s.c.slug + '/"><span class="ring" style="--p:' + s.pct + '" role="img" aria-label="' + s.pct + '% done">' + s.pct + '%</span>' +
+        '<span class="txt"><span class="t">' + esc(s.c.code) + '</span><small>' + esc(s.c.name) + '</small>' +
+        (label ? '<span class="nx">Up next: ' + esc(label) + '</span>' : '') + '</span></a>';
+    }).join("");
+    shelf.hidden = false;
+  }
+  function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  // ---------- Filter tabs + search ----------
+  var tabs = [].slice.call(document.querySelectorAll(".tab")), q = document.getElementById("q"), cat = "all";
+  var fields = [].slice.call(document.querySelectorAll(".field-group")), cards = [].slice.call(document.querySelectorAll(".card"));
+  function apply(){
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    tabs.forEach(function(t){ t.setAttribute("aria-pressed", String(t.dataset.cat === cat)); });
+    cards.forEach(function(c){ var on = (cat === "all" || c.dataset.cat === cat) && (!term || c.dataset.search.indexOf(term) > -1); c.hidden = !on; if (on) shown++; });
+    fields.forEach(function(f){ f.hidden = !f.querySelector(".card:not([hidden])"); });
+    var empty = document.getElementById("empty"); empty.hidden = shown > 0;
+    document.getElementById("emptyMsg").textContent = term ? 'No trackers match "' + q.value.trim() + '".' : "No trackers in this field yet.";
+    document.getElementById("clearSearch").hidden = !term;
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ cat = t.dataset.cat; history.replaceState(null, "", cat === "all" ? location.pathname : "#" + cat); apply(); }); });
+  q.addEventListener("input", apply);
+  document.getElementById("clearSearch").addEventListener("click", function(){ q.value = ""; apply(); q.focus(); });
+  addEventListener("keydown", function(e){
+    var t = e.target.tagName;
+    if (e.key === "/" && t !== "INPUT" && t !== "TEXTAREA" && t !== "SELECT" && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus(); }
+    if (e.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; apply(); }
+  });
+  var h = location.hash.slice(1); if (tabs.some(function(t){ return t.dataset.cat === h; })) cat = h;
+  apply();
+
+  // ---------- Peer review ----------
+  var f = document.getElementById("reviewForm"), s = document.getElementById("rvTracker");
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var o = s.options[s.selectedIndex];
+    window.open("{{REPO}}/issues/new?template=peer-review.yml&title=" + encodeURIComponent("[" + o.value + "] Peer review") + "&tracker=" + encodeURIComponent(o.text), "_blank", "noopener");
+  });
+})();
+</script>
 {{SHARE}}
 </body>
 </html>

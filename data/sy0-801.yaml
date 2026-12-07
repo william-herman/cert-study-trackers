@@ -4,24 +4,26 @@ code: SY0-801
 name: CompTIA Security+ (V8)
 issuer: CompTIA
 category: cybersecurity
+level: Core
+badge: 'S+'
 kind: exam
 confidence: source-traced
 blueprint:
   title: Security+ SY0-801 V8 exam objectives
   version: '2.0'
   published: CompTIA
-last_checked: '2026-10-09'
+last_checked: '2026-12-06'
 summary: >-
-  Study plan for the new Security+ V8, which launches November 17, 2026: all 27 objectives across five weighted
+  Study plan for the new Security+ V8, launched November 17, 2026: all 27 objectives across five weighted
   domains, including the new AI threats and AI-assisted operations, plus the exam rules.
 snapshot:
   title: Exam snapshot
   items:
-  - '**V8 launches on or around November 17, 2026.** V7 (SY0-701) stays available in English until June 11, 2027'
+  - '**V8 launched November 17, 2026.** V7 (SY0-701) stays available until June 11, 2027 in English and August 13, 2027 in Japanese, Portuguese, Spanish and Thai'
   - Up to **90 questions in 90 minutes**, multiple choice plus **performance-based**
   - Scaled 100–900, **750 to pass**
   - 'Recommended: two years of hands-on experience as a security administrator'
-  - English at launch
+  - English only for now
   - Valid 3 years; renew through CompTIA's continuing education program
 lens:
   title: The lens for every question

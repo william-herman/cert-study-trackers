@@ -33,7 +33,7 @@ Free, interactive study trackers for professional certifications. Each tracker i
 | [CC: ISC2 Certified in Cybersecurity](https://william-herman.github.io/cert-study-trackers/isc2-cc/) | ISC2 | Source-traced |
 | [CCNA: Cisco Certified Network Associate (v2.0)](https://william-herman.github.io/cert-study-trackers/ccna/) | Cisco | Source-traced |
 
-More are on the way, including CSP-PO.
+More are on the way, including CSP-PO and CCDV-P.
 
 ## How much to trust each tracker
 
@@ -73,9 +73,11 @@ python3 scripts/build.py
 
 The build checks each file for required fields, duplicate ids and domain weights before writing the pages. Progress ticks are stored in each visitor's browser (localStorage) and never leave their device.
 
+When a certifying body updates its guide, the tracker changes but nobody loses progress: the build keeps a ledger of every item ever published (`data/ledger/`), carries ticks over to replacement items, and shows anything removed in an Archived section. See "Updating a tracker" in [SCHEMA.md](SCHEMA.md). The visual design is documented in [DESIGN.md](DESIGN.md).
+
 ## License
 
 - Checklist content (`data/`, `docs/`): [CC BY 4.0](LICENSE-CONTENT.md). Reuse it freely with credit.
 - Code (`scripts/`, `template/`): [MIT](LICENSE).
 
-Not affiliated with or endorsed by Anthropic, AWS, Google, CompTIA, ISC2, Cisco, PMI, Scrum.org, Scrum Alliance, Scrum Inc. or any other certification body. Certification names are trademarks of their owners.
+Not affiliated with or endorsed by Anthropic, AWS, Google, CompTIA, ISC2, Cisco, PMI, Scrum.org, Scrum Alliance, Scrum Inc. or any other certification body. Certification names are trademarks of their owners. Card designs are original artwork inspired by each issuer's colors; no issuer logos or badge images are used.

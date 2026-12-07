@@ -4,6 +4,8 @@ code: RS@SP
 name: Registered Scrum@Scale Practitioner
 issuer: Scrum Inc.
 category: project-management
+level: Practitioner
+badge: 'S@S'
 kind: path
 confidence: source-traced
 blueprint:

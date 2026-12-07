@@ -4,13 +4,15 @@ code: AIF-C01
 name: AWS Certified AI Practitioner
 issuer: AWS
 category: ai
+level: Foundational
+badge: 'AI'
 kind: exam
 confidence: source-traced
 blueprint:
   title: AIF-C01 exam guide
-  version: '1.1'
-  published: April 2026
-last_checked: '2026-10-09'
+  version: '1.2'
+  published: October 29, 2026
+last_checked: '2026-12-06'
 summary: >-
   Study plan for AWS's foundational AI exam: all 14 task statements across five weighted domains, including the
   agentic AI and MCP topics added in 2026, AWS's exam prep plan, and the exam format.
@@ -18,11 +20,12 @@ snapshot:
   title: Exam snapshot
   items:
   - '**65 questions in 90 minutes**: 50 scored, 15 unscored and not identified'
-  - Multiple choice, multiple response, **ordering** and **matching**
+  - Two question types: multiple choice (one correct answer) and **multiple response** (two or more)
   - Scaled 100–1,000, **700 to pass**; no penalty for guessing
   - $100 USD, at a Pearson VUE test center or online
   - 'Foundational: for people who **use**, not build, AI/ML on AWS'
-  - Guide updated to v1.1 in April 2026, adding agentic AI, MCP and context engineering
+  - Guide v1.1 (April 2026) added agentic AI, MCP and context engineering; v1.2 followed on October 29, 2026
+  - The Italian and German exams were retired after October 15, 2026
 lens:
   title: The lens for every question
   intro: 'From the exam guide''s target candidate and scope:'
@@ -105,7 +108,7 @@ sections:
   groups:
   - title: Task statements
     items:
-    - {id: d5-1, ts: '5.1', text: Secure AI systems, sub: ['AWS security services and features, including IAM, encryption, Macie, PrivateLink, AgentCore Identity and Guardrails.', 'Data lineage, secure data engineering, prompt injection and data leakage, and hallucination detection.']}
+    - {id: d5-1, ts: '5.1', text: Secure AI systems, sub: ['AWS security services and features, including IAM, encryption, Macie, PrivateLink, AgentCore Identity, Policy in AgentCore, and Guardrails.', 'Data lineage, secure data engineering, prompt injection and data leakage, and hallucination detection.']}
     - {id: d5-2, ts: '5.2', text: 'Governance and compliance: AWS Config, Inspector, Artifact, CloudTrail and Trusted Advisor; data governance strategies; governance processes such as the Generative AI Security Scoping Matrix.'}
 - id: s6
   'no': '6'
@@ -128,5 +131,5 @@ sections:
 sources:
 - {title: AWS Certified AI Practitioner page, url: 'https://aws.amazon.com/certification/certified-ai-practitioner/', note: 'duration, cost, languages'}
 - {title: AIF-C01 exam guide, url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html'}
-- {title: AIF-C01 exam guide revisions, url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html', note: v1.1 changes}
+- {title: AIF-C01 exam guide revisions, url: 'https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html', note: 'v1.1 and v1.2 changes'}
 - {title: AWS Skill Builder exam prep plan, url: 'https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01'}

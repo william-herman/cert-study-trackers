@@ -9,321 +9,321 @@
 <meta property="og:description" content="Study plan for AWS&#x27;s foundational AI exam: all 14 task statements across five weighted domains, including the agentic AI and MCP topics added in 2026, AWS&#x27;s exam prep plan, and the exam format.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6b57'/%3E%3Cg transform='rotate%2845 16 16%29'%3E%3Crect x='13' y='5' width='6' height='17' rx='1' fill='%23ffffff'/%3E%3Crect x='13' y='5' width='6' height='3.5' fill='%23f6c25b'/%3E%3Cpath d='M13 22h6l-3 5z' fill='%23f6e7cf'/%3E%3Cpath d='M15 25.3h2l-1 1.7z' fill='%2316201d'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233654d6'/%3E%3Cg transform='rotate%2845 16 16%29'%3E%3Crect x='13' y='5' width='6' height='17' rx='1' fill='%23ffffff'/%3E%3Crect x='13' y='5' width='6' height='3.5' fill='%23f6c25b'/%3E%3Cpath d='M13 22h6l-3 5z' fill='%23f6e7cf'/%3E%3Cpath d='M15 25.3h2l-1 1.7z' fill='%2316201d'/%3E%3C/g%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("cst:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
 <style>
-/* Layout: sticky progress header, domain meters strip, then a two-column workbench (section index | checklist) that stacks on phones. */
+/* Cert Study Trackers: shared styles for the index and every tracker page.
+   Design system: DESIGN.md (friendly and motivating; Notion's calm pages, Linear's precision). */
 :root {
-  --bg: #eef1f0;
-  --surface: #ffffff;
-  --surface-2: #f6f8f7;
-  --fg: #16201d;
-  --muted: #5b6863;
-  --line: #d6dddb;
-  --accent: #1f6b57;
-  --accent-soft: #d8ebe4;
-  --accent-fg: #ffffff;
-  --amber: #8a4f05;
-  --cat-project-management: #b8740f;
-  --cat-ai: #1f6b57;
-  --cat-cybersecurity: #2f5fb3;
-  --amber-soft: #f6e7cf;
-  --ex: #3d4fa3;
-  --ex-soft: #e2e6f6;
-  --done-fg: #8a9692;
-  --focus: #1f6b57;
-  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #ffffff; --surface: #f7f7f8; --raised: #ffffff; --border: #e5e6ea; --border-strong: #d4d6dc;
+  --text: #1a1b1f; --muted: #5f636d;
+  --primary: #3654d6; --primary-hover: #2c47bd; --primary-fg: #ffffff; --primary-soft: #eef1fd;
+  --progress: #177a51; --progress-soft: #e6f4ee;
+  --milestone: #b7790b; --danger: #c8372d; --danger-soft: #fdecea;
+  --cat-project-management: #c46f1c; --cat-ai: #7c55c9; --cat-cybersecurity: #2378ad;
+  --shadow: 0 4px 16px rgba(17, 18, 20, .06);
+  --r-ctl: 6px; --r-panel: 10px; --r-card: 12px;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111715; --surface: #18201d; --surface-2: #1d2623; --fg: #e4ebe8; --muted: #95a39e;
-    --line: #2b3632; --accent: #5cc09f; --accent-soft: #1c3a31; --accent-fg: #0b1512;
-    --amber: #e3a54d; --amber-soft: #3a2c16; --ex: #9fb0f5; --ex-soft: #232a4a; --done-fg: #66736e; --focus: #5cc09f;
-    --cat-project-management: #e3a54d; --cat-ai: #5cc09f; --cat-cybersecurity: #7fa6f0;
+    --bg: #111214; --surface: #18191c; --raised: #1c1d21; --border: #2a2c31; --border-strong: #3a3d44;
+    --text: #ecedef; --muted: #a0a3ac;
+    --primary: #8ea2ff; --primary-hover: #a6b5ff; --primary-fg: #111214; --primary-soft: #1d2340;
+    --progress: #4cc38a; --progress-soft: #15291f;
+    --milestone: #f2be4b; --danger: #ff8a7f; --danger-soft: #3a1c1a;
+    --cat-project-management: #eda45e; --cat-ai: #b49cf0; --cat-cybersecurity: #6cc0e8;
+    --shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111715; --surface: #18201d; --surface-2: #1d2623; --fg: #e4ebe8; --muted: #95a39e;
-  --line: #2b3632; --accent: #5cc09f; --accent-soft: #1c3a31; --accent-fg: #0b1512;
-  --amber: #e3a54d; --amber-soft: #3a2c16; --ex: #9fb0f5; --ex-soft: #232a4a; --done-fg: #66736e; --focus: #5cc09f;
+  --bg: #111214; --surface: #18191c; --raised: #1c1d21; --border: #2a2c31; --border-strong: #3a3d44;
+  --text: #ecedef; --muted: #a0a3ac;
+  --primary: #8ea2ff; --primary-hover: #a6b5ff; --primary-fg: #111214; --primary-soft: #1d2340;
+  --progress: #4cc38a; --progress-soft: #15291f;
+  --milestone: #f2be4b; --danger: #ff8a7f; --danger-soft: #3a1c1a;
+  --cat-project-management: #eda45e; --cat-ai: #b49cf0; --cat-cybersecurity: #6cc0e8;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
   color-scheme: dark;
 }
+
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
-a { color: var(--accent); text-underline-offset: 2px; }
-code { font-family: var(--f-mono); font-size: .86em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3em; word-break: break-word; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+a { color: var(--primary); text-underline-offset: 3px; }
+a:hover { color: var(--primary-hover); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 .3em; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--r-ctl); }
+h1, h2, h3 { text-wrap: balance; }
+b, strong { font-weight: 600; }
+svg { flex: none; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--primary); color: var(--primary-fg); padding: 12px 16px; border-radius: var(--r-ctl); text-decoration: none; font-weight: 600; }
+.skip-link:focus { top: 12px; color: var(--primary-fg); }
 
-.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; }
+.page { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.doc { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
-/* Header */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 12px; }
-.brand { display: flex; flex-direction: column; min-width: 0; }
-.brand .code { font-size: 13px; color: var(--muted); font-weight: 500; }
-.brand h1 { font-family: var(--f-display); font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; text-wrap: balance; }
-.overall { flex: 1 1 260px; display: flex; align-items: center; gap: 12px; min-width: 0; }
-.bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
-.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s ease; }
-.overall .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
-.save { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.save[data-state="local"] { color: var(--amber); }
-
-/* Domain meters */
-.meters { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 10px; padding-block: 18px 6px; }
-.meter { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
-.meter:hover { border-color: var(--accent); }
-.meter .w { font-family: var(--f-display); font-size: 26px; font-weight: 700; line-height: 1; }
-.meter .w small { font-family: var(--f-body); font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; }
-.meter .n { font-size: 13px; line-height: 1.3; min-height: 2.6em; }
-.meter .bar { height: 5px; }
-.meter .c { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-@media (max-width: 860px) { .meters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .meter.d1 { grid-column: span 2; } }
-
-/* Workbench */
-.bench { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; padding-block: 18px 60px; align-items: start; }
-@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } .index { position: static !important; } }
-.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); display: flex; flex-direction: column; gap: 14px; }
-.index nav { display: flex; flex-direction: column; gap: 2px; }
-@media (max-width: 860px) { .index nav { flex-direction: row; flex-wrap: wrap; gap: 6px; } .index nav a { border: 1px solid var(--line); } }
-.index nav a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 6px; color: var(--fg); text-decoration: none; font-size: 14px; }
-.index nav a:hover { background: var(--surface); }
-.index nav a .k { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.index nav a.full .k { color: var(--accent); }
-.filters { display: flex; flex-direction: column; gap: 8px; }
-.filters .lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
-.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
-.seg button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--muted); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
-.reset { font: inherit; font-size: 13px; background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 6px 10px; border-radius: 8px; cursor: pointer; align-self: flex-start; }
-.reset:hover { color: var(--fg); border-color: var(--muted); }
-.confirm { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.confirm button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
-.confirm .danger { background: var(--amber); color: var(--surface); border-color: var(--amber); }
-
-/* Sections */
-.content { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-.intro { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
-@media (max-width: 700px) { .intro { grid-template-columns: minmax(0, 1fr); } }
-.intro h3 { margin: 0 0 6px; font-family: var(--f-display); font-size: 16px; font-weight: 700; }
-.intro ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
-.intro p { margin: 0 0 6px; font-size: 14px; }
-.lens q { display: block; font-family: var(--f-display); font-size: 15px; font-weight: 500; quotes: none; padding-left: 12px; border-left: 3px solid var(--accent); margin-top: 6px; }
-
-section.sec { scroll-margin-top: 96px; }
-.sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; border-bottom: 2px solid var(--fg); padding-bottom: 8px; margin-bottom: 4px; }
-.sec-head .no { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
-.sec-head h2 { font-family: var(--f-display); font-size: 24px; font-weight: 700; margin: 0; line-height: 1.2; text-wrap: balance; }
-.sec-head .wt { font-family: var(--f-mono); font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 99px; }
-.sec-head .cnt { margin-left: auto; font-family: var(--f-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.sec-note { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
-.callout { background: var(--amber-soft); color: var(--fg); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-top: 10px; }
-
-.group { margin-top: 16px; }
-.group h3 { font-family: var(--f-body); font-size: 14px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
-.items { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 11px 14px; border-top: 1px solid var(--line); }
-.item:first-child { border-top: 0; }
-.item input { appearance: none; width: 20px; height: 20px; margin: 2px 0 0; border: 1.5px solid var(--muted); border-radius: 5px; display: grid; place-content: center; cursor: pointer; background: var(--surface); }
-.item input::after { content: ""; width: 10px; height: 6px; border-left: 2px solid var(--accent-fg); border-bottom: 2px solid var(--accent-fg); transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
-.item input:checked { background: var(--accent); border-color: var(--accent); }
-.item input:checked::after { opacity: 1; }
-.item label { cursor: pointer; min-width: 0; }
-.item .t { display: block; }
-.item.done .t { color: var(--done-fg); text-decoration: line-through; text-decoration-color: var(--line); }
-.item.done .sub, .item.done .when { color: var(--done-fg); }
-.item .sub { margin: 5px 0 0; padding-left: 16px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
-.item .when { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
-.tag { display: inline-block; font-family: var(--f-mono); font-size: 11px; font-weight: 500; padding: 0 6px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; line-height: 18px; }
-.tag.ex { background: var(--ex-soft); color: var(--ex); }
-.tag.added { background: var(--amber-soft); color: var(--amber); }
-.tag.ts { background: var(--accent-soft); color: var(--accent); }
-.tag.opt { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
-.hidden-note { font-size: 13px; color: var(--muted); padding: 10px 14px; }
-
-.skip { margin-top: 12px; background: var(--surface-2); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
-.skip h3 { font-family: var(--f-body); margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.skip ul { margin: 0; padding-left: 18px; color: var(--muted); }
-.oos { columns: 2 220px; column-gap: 24px; margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
-
-.cov { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-.cov .item { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 9px 12px; }
-.cov .item .t { font-size: 14px; }
-.cov .where { display: block; font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
-
-.res { display: flex; flex-direction: column; gap: 6px; font-size: 14px; padding-left: 18px; margin: 10px 0 0; }
-footer { color: var(--muted); font-size: 12px; padding-block: 0 40px; }
-
-@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } html { scroll-behavior: auto; } }
-html { scroll-behavior: smooth; }
-
-/* ---- Additions for the shared template ---- */
-body { margin: 0; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--muted); padding-top: 16px; }
-.tier { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 99px; border: 1px solid currentColor; text-decoration: none; }
-.tier::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.tier.field-validated { color: var(--accent); background: var(--accent-soft); }
-.tier.source-traced { color: var(--amber); background: var(--amber-soft); }
-.tier.peer-reviewed { color: var(--ex); background: var(--ex-soft); }
-.meta .sep { color: var(--line); }
-.stale { background: var(--amber-soft); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-top: 12px; }
-.tier-note { font-size: 14px; color: var(--muted); margin: 8px 0 0; max-width: 72ch; }
-.site-foot { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-.site-foot p { margin: 0; }
-.meters:empty { display: none; }
-.intro.single { grid-template-columns: minmax(0, 1fr); }
-
-/* Index page */
-.hero { padding-block: 40px 8px; max-width: 760px; }
-.hero h1 { font-family: var(--f-display); font-size: clamp(28px, 6vw, 44px); line-height: 1.05; margin: 0 0 12px; text-wrap: balance; }
-.hero p { color: var(--muted); font-size: 16px; margin: 0 0 10px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; padding-block: 20px 28px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
-.card:hover { border-color: var(--accent); }
-.card .issuer { font-size: 13px; font-weight: 500; color: var(--muted); }
-.card h2 { font-family: var(--f-display); font-size: 20px; margin: 0; line-height: 1.2; }
-.card p { margin: 0; font-size: 14px; color: var(--muted); }
-.card .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; font-size: 12px; color: var(--muted); }
-.tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0 0 32px; padding: 0; list-style: none; }
-.tiers li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.section-h { font-family: var(--f-display); font-size: 20px; margin: 8px 0 10px; }
-@media (max-width: 520px) { .wrap { padding-inline: 16px; } }
-@media (max-width: 600px) { .meta .sep { display: none; } .meta { flex-direction: column; align-items: flex-start; } }
-.meter .w { overflow-wrap: anywhere; }
-
-/* Spacing between headings and checklist items */
-.sec-head { margin-bottom: 12px; }
-.sec-note { margin-top: 10px; }
-.group { margin-top: 24px; }
-.group h3 { margin-bottom: 10px; }
-.cov { margin-top: 16px; }
-#sections section.sec + section.sec { margin-top: 48px; }
-.lens ul { margin: 0 0 10px; }
-.lens ul li { margin: 0; }
-.meter .w.lbl { font-size: 18px; line-height: 1.15; }
-
-/* Theme toggle */
-.theme-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; flex: none; }
-.theme-btn:hover { border-color: var(--accent); }
+/* ---------- Top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
+.topbar.scrolled { border-bottom-color: var(--border); }
+.topbar .page { display: flex; align-items: center; gap: 4px; height: 64px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); text-decoration: none; min-height: 44px; margin-right: auto; }
+.logo:hover { color: var(--text); }
+.logo img { width: 28px; height: 28px; border-radius: 8px; }
+.top-prog { display: none; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin-right: 8px; }
+.topbar.scrolled .top-prog { display: inline-flex; }
+.top-prog .track { width: 96px; }
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: var(--r-ctl); border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.icon-btn:hover { background: var(--surface); color: var(--text); }
+.theme-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: var(--r-ctl); border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.theme-btn:hover { background: var(--surface); color: var(--text); }
 .theme-btn .i-sun { display: none; }
 .theme-btn.is-dark .i-sun { display: block; }
 .theme-btn.is-dark .i-moon { display: none; }
-.top .wrap .theme-btn { margin-left: 4px; }
-.index-top { display: flex; justify-content: flex-end; padding-top: 16px; }
 
-/* Index category tabs */
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; border-bottom: 1px solid var(--line); }
-.tab { font: inherit; font-size: 14px; font-weight: 500; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 8px 12px; margin-bottom: -1px; cursor: pointer; }
-.tab:hover { color: var(--fg); }
-.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-.tab .k { font-family: var(--f-mono); font-size: 12px; margin-left: 6px; color: var(--muted); }
-.card[hidden] { display: none; }
-.cards-empty { color: var(--muted); font-size: 14px; padding: 8px 0 24px; }
-.review-cta { font-size: 14px; margin: 6px 0 0; }
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--surface); color: var(--text); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-fg); }
+.btn.quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.btn.quiet:hover { background: var(--surface); color: var(--text); }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
 
-/* Breadcrumb */
-.crumbs { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 2px; }
-.crumbs a { color: var(--accent); text-decoration: none; font-weight: 500; }
-.crumbs a:hover { text-decoration: underline; }
-.crumbs span { color: var(--muted); }
+/* ---------- Progress ---------- */
+.track { display: block; height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.track > i { display: block; height: 100%; background: var(--progress); transform-origin: left; transform: scaleX(var(--f, 0)); transition: transform .2s ease-out; border-radius: 99px; }
+.ring { --p: 0; --s: 40px; --ring-bg: var(--bg); width: var(--s); height: var(--s); border-radius: 999px; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 600;
+  background: radial-gradient(closest-side, var(--ring-bg) calc(100% - 4px), transparent calc(100% - 3.5px)), conic-gradient(var(--progress) calc(var(--p) * 1%), var(--border) 0); }
+.ring.full { color: var(--progress); }
 
-/* Home-page peer review section */
-.review { margin: 8px 0 36px; }
-.review-lead { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
-.review-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
-@media (max-width: 760px) { .review-grid { grid-template-columns: minmax(0, 1fr); } }
-.review-ask, .review-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-.review-ask h3 { font-family: var(--f-display); font-size: 16px; margin: 0 0 8px; }
-.review-ask ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-.review-warn { margin: 12px 0 0; font-size: 14px; background: var(--amber-soft); border-radius: 8px; padding: 10px 12px; }
-.review-card { display: flex; flex-direction: column; gap: 10px; }
-.review-card label { font-weight: 600; font-size: 14px; }
-.review-card select { font: inherit; font-size: 15px; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); width: 100%; }
-.review-btn { font: inherit; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
-.review-btn:hover { filter: brightness(1.08); }
-.review-note { margin: 0; font-size: 13px; color: var(--muted); }
+/* ---------- Home ---------- */
+.hello { padding: 40px 0 8px; }
+.hello h1 { font-size: 36px; line-height: 1.15; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+.hello .lede { color: var(--muted); margin: 12px 0 0; max-width: 62ch; font-size: 17px; }
+.hello-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+.streak { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text); }
+.streak svg { color: var(--milestone); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; margin: 24px 0 8px; }
+.cont { display: flex; gap: 16px; align-items: center; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-panel); background: var(--raised); box-shadow: var(--shadow); text-decoration: none; color: inherit; }
+.cont:hover { border-color: var(--primary); color: inherit; }
+.cont .ring { --s: 56px; --ring-bg: var(--raised); font-size: 14px; }
+.cont .txt { min-width: 0; overflow: hidden; }
+.cont .t { font-weight: 600; display: block; }
+.cont small { display: block; color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cont .nx { display: block; font-size: 14px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Home title logo */
-.hero h1 { display: flex; align-items: center; gap: 14px; }
-.hero h1 .logo { width: clamp(34px, 7vw, 44px); height: auto; flex: none; border-radius: 9px; }
+.toolbar { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 40px 0 16px; }
+.toolbar h2 { font-size: 22px; font-weight: 600; margin: 0; flex: 1; }
+.search { position: relative; width: 300px; max-width: 100%; }
+.search input { width: 100%; height: 44px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; padding: 0 40px 0 40px; }
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.search > svg { position: absolute; left: 12px; top: 13px; color: var(--muted); pointer-events: none; }
+.search kbd { position: absolute; right: 10px; top: 11px; font: inherit; font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--border-strong); border-radius: 4px; padding: 0 6px; line-height: 20px; }
+.tabs { display: flex; gap: 4px; margin: 0 0 8px; overflow-x: auto; scrollbar-width: none; }
+.tab { flex: none; min-height: 44px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.tab:hover { color: var(--text); background: var(--surface); }
+.tab[aria-pressed="true"] { background: var(--surface); border-color: var(--border); color: var(--text); }
+.tab .k { color: var(--muted); font-weight: 400; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.project-management { background: var(--cat-project-management); }
+.dot.ai { background: var(--cat-ai); }
+.dot.cybersecurity { background: var(--cat-cybersecurity); }
 
-/* Share */
-.share-open { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font: inherit; font-weight: 600; font-size: 15px; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer; color: #fff; background: linear-gradient(120deg, #1f6b57, #3d4fa3); }
-.share-open:hover { filter: brightness(1.1); }
-.share-dlg { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--surface); color: var(--fg); width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
-.share-dlg::backdrop { background: rgba(10, 16, 14, 0.6); }
+.field-h { font-size: 18px; font-weight: 600; margin: 32px 0 16px; display: flex; align-items: center; gap: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+.card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--raised); text-decoration: none; color: inherit; overflow: hidden; transition: transform .15s ease-out; }
+.card:hover { border-color: var(--primary); color: inherit; }
+@media (hover: hover) { .card:hover { transform: translateY(-2px); } }
+.cover { height: 64px; background: var(--cover); border-bottom: 3px solid var(--ink); }
+.emblem { position: absolute; left: 16px; top: 28px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .14)); }
+.emblem text { font-family: var(--font); font-weight: 600; }
+.card-body { padding: 40px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+.card .iss { font-size: 14px; color: var(--muted); }
+.card .nm { display: block; font-weight: 600; font-size: 17px; line-height: 1.3; margin: 2px 0 6px; }
+.card .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; color: var(--muted); margin-bottom: 14px; flex: 1; align-content: flex-start; }
+.card .prog { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.card .prog .track { flex: 1; }
+.card .prog.on { color: var(--text); font-weight: 500; }
+.card .prog.full { color: var(--progress); font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cover { background: color-mix(in srgb, var(--ink) 24%, #18191c); } }
+:root[data-theme="dark"] .cover { background: color-mix(in srgb, var(--ink) 24%, #18191c); }
+.empty { border: 1px dashed var(--border-strong); border-radius: var(--r-panel); padding: 32px; text-align: center; color: var(--muted); }
+.empty p { margin: 0 0 12px; }
+
+.tier { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.tier svg { width: 16px; height: 16px; }
+.tier.field-validated { color: var(--progress); }
+.tier.peer-reviewed { color: var(--primary); }
+
+.band { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--border); }
+.band h2 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
+.band .lede { color: var(--muted); margin: 0 0 20px; max-width: 62ch; }
+.tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.tiers li { padding: 16px; border: 1px solid var(--border); border-radius: var(--r-panel); background: var(--surface); font-size: 15px; }
+.tiers .tier { display: flex; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.review-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
+.panel { border: 1px solid var(--border); border-radius: var(--r-panel); background: var(--surface); padding: 20px; }
+.panel h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+.panel ul { margin: 0; padding-left: 20px; }
+.panel li { margin: 4px 0; }
+.warn { background: var(--danger-soft); border-radius: var(--r-ctl); padding: 12px 14px; margin-top: 16px; font-size: 15px; }
+.field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.field select { width: 100%; min-height: 44px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; padding: 0 12px; }
+.field .btn { width: 100%; margin-top: 12px; }
+.note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.site-foot { margin: 64px 0 0; padding: 24px 0 48px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+.site-foot p { margin: 0 0 8px; max-width: 80ch; }
+.site-foot a { color: var(--muted); }
+.site-foot a:hover { color: var(--text); }
+
+/* ---------- Tracker page ---------- */
+.crumb { font-size: 14px; color: var(--muted); margin: 16px 0 24px; }
+.crumb a { color: var(--muted); display: inline-block; padding: 12px 0; margin: -12px 0; }
+.crumb a:hover { color: var(--text); }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.doc h1 { font-size: 36px; line-height: 1.15; font-weight: 600; margin: 8px 0 8px; letter-spacing: -.01em; }
+.facts { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 24px; }
+.issuer-strip { height: 6px; border-radius: 99px; background: var(--ink); margin: 0 0 20px; width: 56px; }
+.hero { display: flex; gap: 20px; align-items: center; }
+.hero .ring { --s: 76px; --ring-bg: var(--surface); font-size: 18px; }
+.hero h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.hero p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.hero .streak { margin-top: 6px; }
+.next { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.next .lbl { font-size: 14px; color: var(--muted); display: block; }
+.next b { display: block; font-weight: 500; font-size: 15px; max-width: 52ch; }
+.stack > * + * { margin-top: 16px; }
+.doms { margin: 0; padding: 0; list-style: none; }
+.doms li + li { border-top: 1px solid var(--border); }
+.dom { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 120px 72px; gap: 16px; align-items: center; min-height: 44px; padding: 8px 0; font: inherit; font-size: 15px; color: var(--text); background: none; border: 0; text-align: left; cursor: pointer; }
+.dom:hover .dn { color: var(--primary); }
+.dom .w { color: var(--muted); font-size: 14px; text-align: right; }
+.dom .dn small { color: var(--muted); font-size: 14px; display: block; }
+.notice { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--r-panel); padding: 14px 16px; background: var(--bg); font-size: 15px; }
+.notice svg { color: var(--primary); margin-top: 2px; }
+.notice > div { flex: 1; }
+.notice p { margin: 0; }
+.notice .btn { margin-top: 10px; }
+.notice.stale { border-left-color: var(--milestone); }
+.notice.stale svg { color: var(--milestone); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.intro.single { grid-template-columns: 1fr; }
+.intro h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+.intro ul { margin: 0; padding-left: 20px; font-size: 15px; }
+.intro li { margin: 4px 0; }
+.intro p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+.lens q { display: block; quotes: none; font-weight: 500; font-size: 15px; padding: 8px 12px; margin-top: 8px; border-radius: var(--r-ctl); background: var(--primary-soft); }
+.trust { font-size: 14px; color: var(--muted); margin: 0; }
+.trust strong { color: var(--text); font-weight: 600; }
+
+.listbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; margin: 40px 0 8px; }
+.listbar h2 { font-size: 22px; font-weight: 600; margin: 0; }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.seg button { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+.listtools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+details.sec { border-top: 1px solid var(--border); }
+details.sec:last-of-type { border-bottom: 1px solid var(--border); }
+details.sec > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; min-height: 60px; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary:hover h2 { color: var(--primary); }
+.tw { color: var(--muted); transition: transform .15s ease-out; }
+details[open] > summary .tw { transform: rotate(90deg); }
+summary h2 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
+summary .sub { display: block; font-size: 14px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+summary .c { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+summary .c .track { width: 72px; }
+summary .ok { color: var(--progress); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.sec-body { padding: 0 0 20px 36px; }
+.sec-note { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+.callout { background: var(--surface); border-left: 4px solid var(--milestone); border-radius: var(--r-ctl); padding: 10px 14px; font-size: 15px; margin: 8px 0; }
+.group h3 { font-size: 16px; font-weight: 600; margin: 16px 0 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item label { display: flex; gap: 12px; padding: 10px 8px; margin: 0 -8px; border-radius: var(--r-ctl); cursor: pointer; min-height: 44px; }
+.item label:hover { background: var(--surface); }
+.item input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 5px; margin: 1px 0 0; flex: none; display: grid; place-items: center; cursor: pointer; background: var(--bg); }
+.item input:checked { background: var(--primary); border-color: var(--primary); }
+.item input:checked::after { content: ""; width: 11px; height: 6px; border: 2px solid var(--primary-fg); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.item input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.item .t { display: block; }
+.item.done .t { color: var(--muted); }
+.item .ts { color: var(--muted); font-size: 14px; margin-right: 6px; font-weight: 500; }
+.item .tg { color: var(--muted); font-size: 14px; }
+.item .tg.added { color: var(--primary); }
+.item ul.subl { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.item ul.subl li { margin: 2px 0; }
+.item .when { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.item .where { display: block; font-size: 14px; color: var(--muted); }
+.item.flash label { background: var(--primary-soft); }
+.hidden-note { color: var(--muted); font-size: 15px; padding: 8px 0; }
+.oos, .skip ul { margin: 4px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+.done-msg { display: flex; align-items: center; gap: 8px; color: var(--progress); font-weight: 600; font-size: 15px; margin: 8px 0 0; }
+.done-msg svg { animation: pop .2s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.res { list-style: none; margin: 0; padding: 0; }
+.res li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.res .n { color: var(--muted); }
+.archive .item.old .t { text-decoration: none; }
+.archive .why { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.save-state { font-size: 14px; color: var(--muted); }
+.save-state[data-state="local"] { color: var(--danger); }
+
+/* ---------- Share dialog ---------- */
+.share-dlg { border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; background: var(--raised); color: var(--text); width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
+.share-dlg::backdrop { background: rgba(10, 12, 16, .55); }
 .share-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.share-head h2 { font-family: var(--f-display); font-size: 20px; margin: 0; }
-.share-x { font: inherit; font-size: 26px; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 2px 6px; }
-.share-name { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.share-head h2 { font-size: 20px; font-weight: 600; margin: 0; }
+.share-name { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
 .share-name span { font-weight: 400; color: var(--muted); }
-#shareName { width: 100%; font: inherit; font-size: 15px; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); }
+#shareName { width: 100%; min-height: 44px; font: inherit; font-size: 15px; padding: 0 12px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); }
 .share-preview { margin: 14px 0; }
-.share-preview canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
+.share-preview canvas { display: block; width: 100%; height: auto; border-radius: var(--r-panel); }
 .share-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-.share-actions .review-btn { flex: 1; }
-.share-dl { flex: 1; font: inherit; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); cursor: pointer; }
-.share-empty-big { font-family: var(--f-display); font-size: 22px; font-weight: 700; margin: 6px 0; }
-.share-start { display: inline-block; text-decoration: none; margin-top: 8px; }
+.share-actions .btn { flex: 1; }
+.share-empty-big { font-size: 20px; font-weight: 600; margin: 6px 0; }
 
-/* ---- Batch 3 design pass ---- */
-.intro h2 { margin: 0 0 6px; font-family: var(--f-display); font-size: 16px; font-weight: 700; }
-.item input { width: 22px; height: 22px; }
-.skip-link { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--accent); color: var(--accent-fg); padding: 10px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
-.skip-link:focus { top: 12px; }
-.share-open { background: var(--accent); color: var(--accent-fg); }
-.share-open:hover { filter: brightness(1.08); }
-
-/* Category colour: a spine on cards, a rule under the tracker header */
-.card { position: relative; overflow: hidden; padding-left: 22px; }
-.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--cat, var(--accent)); }
-.card[data-cat="project-management"] { --cat: var(--cat-project-management); }
-.card[data-cat="ai"] { --cat: var(--cat-ai); }
-.card[data-cat="cybersecurity"] { --cat: var(--cat-cybersecurity); }
-.card h2 { display: flex; flex-direction: column; gap: 2px; }
-.card h2 .ccode { font-size: 30px; line-height: 1; letter-spacing: -.01em; color: var(--cat, var(--fg)); }
-.card h2 .cname { font-family: var(--f-body); font-size: 15px; font-weight: 600; color: var(--fg); }
-.card .sum { font-size: 14px; color: var(--muted); }
-.card .meta-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12px; color: var(--muted); margin-top: auto; }
-.prog { display: flex; flex-direction: column; gap: 6px; }
-.prog .pbar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
-.prog .pbar i { display: block; height: 100%; width: 0; background: var(--cat, var(--accent)); border-radius: 99px; }
-.prog .ptxt { font-size: 13px; font-weight: 600; color: var(--fg); }
-.prog .ptxt.none { color: var(--muted); font-weight: 500; }
-body[data-cat="project-management"] .top { box-shadow: inset 0 -3px 0 var(--cat-project-management); }
-body[data-cat="ai"] .top { box-shadow: inset 0 -3px 0 var(--cat-ai); }
-body[data-cat="cybersecurity"] .top { box-shadow: inset 0 -3px 0 var(--cat-cybersecurity); }
-
-/* Continue strip */
-.resume { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-.resume[hidden] { display: none; }
-.resume .rlbl { font-size: 14px; color: var(--muted); }
-.resume a { font-weight: 600; font-size: 15px; color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-.resume a:hover .rcode { text-decoration: underline; }
-.resume .rpct { font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 99px; }
-.tab[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+@media (max-width: 720px) {
+  .page, .doc { padding: 0 16px; }
+  .hello { padding-top: 24px; }
+  .hello h1, .doc h1 { font-size: 28px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .search { width: 100%; }
+  .review-grid, .intro { grid-template-columns: 1fr; }
+  .dom { grid-template-columns: minmax(0, 1fr) 64px 44px; gap: 10px; }
+  .sec-body { padding-left: 0; }
+  .top-prog .track { display: none; }
+  .cards { gap: 12px; }
+  .card { flex-direction: row; align-items: flex-start; gap: 12px; padding: 14px; border-left: 4px solid var(--ink); }
+  .card .cover { display: none; }
+  .card .emblem { position: static; width: 48px; height: 48px; }
+  .card-body { padding: 0; min-width: 0; }
+  .card .nm { font-size: 16px; }
+  .card .meta { margin-bottom: 10px; }
+  .hero .ring { --s: 64px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .card:hover { transform: none; }
+}
 
 </style>
 </head>
 <body>
-<a class="skip-link" href="#sections">Skip to checklist</a>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All trackers</a><span aria-hidden="true">›</span><span id="crumbCur" aria-current="page"></span></nav>
-      <span class="code" id="hdrCode"></span>
-      <h1 id="hdrTitle"></h1>
-    </div>
-    <div class="overall" aria-label="Overall progress">
-      <div class="bar"><i id="ovBar"></i></div>
-      <span class="num" id="ovNum">0 / 0</span>
-    </div>
-    <span class="save" id="save" aria-live="polite">Saved on this device</span>
+<a class="skip-link" href="#checklist">Skip to checklist</a>
+<header class="topbar" id="topbar">
+  <div class="page">
+    <a class="logo" href="../"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233654d6'/%3E%3Cg transform='rotate%2845 16 16%29'%3E%3Crect x='13' y='5' width='6' height='17' rx='1' fill='%23ffffff'/%3E%3Crect x='13' y='5' width='6' height='3.5' fill='%23f6c25b'/%3E%3Cpath d='M13 22h6l-3 5z' fill='%23f6e7cf'/%3E%3Cpath d='M15 25.3h2l-1 1.7z' fill='%2316201d'/%3E%3C/g%3E%3C/svg%3E" alt="" width="28" height="28">Cert Study Trackers</a>
+    <span class="top-prog" aria-hidden="true"><span id="topCode"></span><span id="topNum"></span><span class="track"><i id="topBar"></i></span></span>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch theme" title="Switch light / dark mode">
   <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
   <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -342,35 +342,53 @@ body[data-cat="cybersecurity"] .top { box-shadow: inset 0 -3px 0 var(--cat-cyber
   </div>
 </header>
 
-<main class="wrap" id="main">
-  <div class="meta" id="meta"></div>
-  <div id="stale"></div>
-  <div class="meters" id="meters"></div>
+<main class="doc" id="main">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">All trackers</a> / <span id="crumbCur" aria-current="page"></span></nav>
+  <div class="issuer-strip" id="strip" aria-hidden="true"></div>
+  <span class="kicker" id="kicker"></span>
+  <h1 id="title"></h1>
+  <p class="facts" id="facts"></p>
 
-  <div class="bench">
-    <aside class="index">
-      <nav id="nav" aria-label="Sections"></nav>
-      <div class="filters">
-        <span class="lbl" id="showLbl">Show</span>
-        <div class="seg" role="group" aria-labelledby="showLbl">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="open" aria-pressed="false">To do</button>
-          <button type="button" data-f="done" aria-pressed="false">Done</button>
-        </div>
-        <div id="resetBox"><button type="button" class="reset" id="resetBtn">Reset progress</button></div>
+  <div class="stack">
+    <div id="notices"></div>
+    <section class="panel" aria-labelledby="progH">
+      <div class="hero">
+        <span class="ring" id="ring" role="img"></span>
+        <div><h2 id="progH"></h2><p id="progSub"></p><span class="streak" id="streak" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7Z"/></svg><span></span></span></div>
       </div>
-    </aside>
+      <div class="next" id="next"></div>
+    </section>
+    <section class="panel" id="domPanel" aria-labelledby="domH" hidden>
+      <h2 class="sr-only" id="domH">Progress by domain</h2>
+      <ul class="doms" id="doms"></ul>
+    </section>
+    <section class="panel" id="introPanel" aria-label="About this exam"><div id="intro"></div></section>
+    <p class="trust" id="trust"></p>
+  </div>
 
-    <div class="content" id="content">
-      <div id="intro"></div>
-      <div id="sections"></div>
-      <footer id="foot"></footer>
+  <div class="listbar" id="checklist">
+    <h2>Checklist</h2>
+    <div class="listtools">
+      <div class="seg" role="group" aria-label="Show items">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="open" aria-pressed="false">To do</button>
+        <button type="button" data-f="done" aria-pressed="false">Done</button>
+      </div>
+      <button type="button" class="btn quiet" id="expandAll">Expand all</button>
     </div>
   </div>
+  <div id="sections"></div>
+  <div id="archive"></div>
+
+  <div class="listbar">
+    <span class="save-state" id="save" aria-live="polite">Saved on this device</span>
+    <div id="resetBox"><button type="button" class="btn quiet" id="resetBtn">Reset progress</button></div>
+  </div>
+  <footer class="site-foot" id="foot"></footer>
 </main>
 
 <script>
-const CERT = {"slug": "aif-c01", "code": "AIF-C01", "name": "AWS Certified AI Practitioner", "issuer": "AWS", "category": "ai", "kind": "exam", "confidence": "source-traced", "blueprint": {"title": "AIF-C01 exam guide", "version": "1.1", "published": "April 2026"}, "last_checked": "2026-10-09", "summary": "Study plan for AWS's foundational AI exam: all 14 task statements across five weighted domains, including the agentic AI and MCP topics added in 2026, AWS's exam prep plan, and the exam format.", "snapshot": {"title": "Exam snapshot", "items": ["**65 questions in 90 minutes**: 50 scored, 15 unscored and not identified", "Multiple choice, multiple response, **ordering** and **matching**", "Scaled 100–1,000, **700 to pass**; no penalty for guessing", "$100 USD, at a Pearson VUE test center or online", "Foundational: for people who **use**, not build, AI/ML on AWS", "Guide updated to v1.1 in April 2026, adding agentic AI, MCP and context engineering"]}, "lens": {"title": "The lens for every question", "intro": "From the exam guide's target candidate and scope:", "body": ["You're expected to know **what** each AWS AI service is for and **when** to use it, not how to code or tune it.", "Know when AI is **not** the right answer, for example when cost outweighs benefit or an exact outcome is needed.", "Security, governance and responsible AI are 28% combined, as much as the heaviest domain."], "prompts": ["Which AWS service is purpose-built for this?", "Is AI even the right tool here?", "What's the cost, risk or compliance trade-off?"]}, "domains": [{"id": 1, "name": "Fundamentals of AI and ML", "short": "AI & ML fundamentals", "weight": 20}, {"id": 2, "name": "Fundamentals of GenAI", "short": "GenAI fundamentals", "weight": 24}, {"id": 3, "name": "Applications of Foundation Models", "short": "Foundation model apps", "weight": 28}, {"id": 4, "name": "Guidelines for Responsible AI", "short": "Responsible AI", "weight": 14}, {"id": 5, "name": "Security, Compliance, and Governance for AI Solutions", "short": "Security & governance", "weight": 14}], "sections": [{"id": "s0", "no": "0", "title": "Setup", "groups": [{"items": [{"id": "e-guide", "text": "Read the [AIF-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html), including the in-scope and out-of-scope services lists."}, {"id": "e-plan", "text": "Follow AWS's [4-step Exam Prep Plan on Skill Builder](https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01)."}, {"id": "e-base", "tag": "optional", "text": "If AWS itself is new to you, start with [AWS Cloud Practitioner Essentials](https://explore.skillbuilder.aws/learn/course/external/view/elearning/134/aws-cloud-practitioner-essentials). The guide assumes basic familiarity with EC2, S3, Lambda, IAM, the shared responsibility model and AWS pricing."}]}]}, {"id": "s1", "no": "1", "title": "Fundamentals of AI and ML", "short": "AI & ML fundamentals", "domain": 1, "groups": [{"title": "Task statements", "items": [{"id": "d1-1", "ts": "1.1", "text": "Explain basic AI concepts and terms", "sub": ["AI vs. ML vs. GenAI vs. deep learning vs. agentic AI.", "Inference types (batch, real-time, asynchronous, serverless), data types, and learning types."]}, {"id": "d1-2", "ts": "1.2", "text": "Identify practical use cases for AI", "sub": ["Where AI adds value, and when it is **not** appropriate.", "Regression, classification, clustering; AWS managed AI services (SageMaker AI, Transcribe, Translate, Comprehend, Lex, Polly); traditional ML vs. foundation models."]}, {"id": "d1-3", "ts": "1.3", "text": "Describe the AI/ML development lifecycle", "sub": ["Pipeline components, model sources and ways to run models in production.", "AWS services per stage, MLOps basics, and model vs. business metrics."]}]}]}, {"id": "s2", "no": "2", "title": "Fundamentals of GenAI", "short": "GenAI fundamentals", "domain": 2, "groups": [{"title": "Task statements", "items": [{"id": "d2-1", "ts": "2.1", "text": "Explain basic GenAI concepts", "sub": ["Tokens, chunking, embeddings, vectors, transformers, multimodal and diffusion models; the FM lifecycle.", "Token-based pricing, context engineering, and agentic AI concepts including MCP and multi-agent patterns."]}, {"id": "d2-2", "ts": "2.2", "text": "GenAI's capabilities and limitations for business problems: advantages, disadvantages such as hallucinations, model selection factors, and business metrics."}, {"id": "d2-3", "ts": "2.3", "text": "AWS infrastructure and services for GenAI apps (Bedrock, SageMaker AI and JumpStart, Amazon Quick, Kiro, Strands Agents, Bedrock AgentCore), their benefits and cost trade-offs."}]}]}, {"id": "s3", "no": "3", "title": "Applications of Foundation Models", "short": "Foundation model apps", "domain": 3, "note": "The heaviest domain.", "groups": [{"title": "Task statements", "items": [{"id": "d3-1", "ts": "3.1", "text": "Design considerations for FM applications", "sub": ["Model selection criteria and inference parameters.", "RAG (Bedrock Knowledge Bases), vector stores on AWS, customization cost trade-offs, and AI agents."]}, {"id": "d3-2", "ts": "3.2", "text": "Choose effective prompt engineering techniques, know their risks (poisoning, hijacking, jailbreaking), and version prompts with Bedrock Prompt Management."}, {"id": "d3-3", "ts": "3.3", "text": "The training and fine-tuning process for FMs, and how to prepare data for it."}, {"id": "d3-4", "ts": "3.4", "text": "Evaluate FM performance: human and benchmark evaluation, metrics such as ROUGE, BLEU, BERTScore and LLM-as-a-judge, and business alignment."}]}, {"title": "Practice", "items": [{"id": "p3-bedrock", "tag": "added", "text": "In the Bedrock console, compare two foundation models on the same prompt and adjust temperature. Note how the outputs differ."}]}]}, {"id": "s4", "no": "4", "title": "Guidelines for Responsible AI", "short": "Responsible AI", "domain": 4, "groups": [{"title": "Task statements", "items": [{"id": "d4-1", "ts": "4.1", "text": "Develop AI systems responsibly", "sub": ["Features of responsible AI, Bedrock Guardrails, sustainable model choice.", "Legal risks of GenAI, dataset characteristics, bias and variance, and tools to monitor them."]}, {"id": "d4-2", "ts": "4.2", "text": "Transparent and explainable models: the difference, tools such as SageMaker Model Cards, safety vs. transparency trade-offs, and human-centered design."}]}]}, {"id": "s5", "no": "5", "title": "Security, Compliance, and Governance for AI Solutions", "short": "Security & governance", "domain": 5, "groups": [{"title": "Task statements", "items": [{"id": "d5-1", "ts": "5.1", "text": "Secure AI systems", "sub": ["AWS security services and features, including IAM, encryption, Macie, PrivateLink, AgentCore Identity and Guardrails.", "Data lineage, secure data engineering, prompt injection and data leakage, and hallucination detection."]}, {"id": "d5-2", "ts": "5.2", "text": "Governance and compliance: AWS Config, Inspector, Artifact, CloudTrail and Trusted Advisor; data governance strategies; governance processes such as the Generative AI Security Scoping Matrix."}]}]}, {"id": "s6", "no": "6", "title": "Readiness and logistics", "short": "Readiness", "groups": [{"items": [{"id": "r-practice", "text": "Take the AWS Certification Official Practice Question Set from the exam prep plan."}, {"id": "r-pretest", "text": "Take the AWS Certification Official Pretest to find weak areas."}, {"id": "r-new", "text": "Double-check the topics added in v1.1 (agentic AI, MCP, context engineering, AgentCore). Older prep material may not cover them."}, {"id": "r-gate", "text": "**Booking gate:** every task statement ticked and consistent pretest results."}]}], "out_of_scope": ["Developing or coding AI/ML models or algorithms", "Data or feature engineering", "Hyperparameter tuning or model optimization", "Building and deploying ML pipelines or infrastructure", "Mathematical or statistical analysis of models", "Implementing security or compliance protocols", "Writing governance frameworks or policies"]}], "sources": [{"title": "AWS Certified AI Practitioner page", "url": "https://aws.amazon.com/certification/certified-ai-practitioner/", "note": "duration, cost, languages"}, {"title": "AIF-C01 exam guide", "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"}, {"title": "AIF-C01 exam guide revisions", "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html", "note": "v1.1 changes"}, {"title": "AWS Skill Builder exam prep plan", "url": "https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01"}]};
+const CERT = {"slug": "aif-c01", "code": "AIF-C01", "name": "AWS Certified AI Practitioner", "issuer": "AWS", "category": "ai", "level": "Foundational", "badge": "AI", "kind": "exam", "confidence": "source-traced", "blueprint": {"title": "AIF-C01 exam guide", "version": "1.2", "published": "October 29, 2026"}, "last_checked": "2026-12-06", "summary": "Study plan for AWS's foundational AI exam: all 14 task statements across five weighted domains, including the agentic AI and MCP topics added in 2026, AWS's exam prep plan, and the exam format.", "snapshot": {"title": "Exam snapshot", "items": ["**65 questions in 90 minutes**: 50 scored, 15 unscored and not identified", {"Two question types": "multiple choice (one correct answer) and **multiple response** (two or more)"}, "Scaled 100–1,000, **700 to pass**; no penalty for guessing", "$100 USD, at a Pearson VUE test center or online", "Foundational: for people who **use**, not build, AI/ML on AWS", "Guide v1.1 (April 2026) added agentic AI, MCP and context engineering; v1.2 followed on October 29, 2026", "The Italian and German exams were retired after October 15, 2026"]}, "lens": {"title": "The lens for every question", "intro": "From the exam guide's target candidate and scope:", "body": ["You're expected to know **what** each AWS AI service is for and **when** to use it, not how to code or tune it.", "Know when AI is **not** the right answer, for example when cost outweighs benefit or an exact outcome is needed.", "Security, governance and responsible AI are 28% combined, as much as the heaviest domain."], "prompts": ["Which AWS service is purpose-built for this?", "Is AI even the right tool here?", "What's the cost, risk or compliance trade-off?"]}, "domains": [{"id": 1, "name": "Fundamentals of AI and ML", "short": "AI & ML fundamentals", "weight": 20}, {"id": 2, "name": "Fundamentals of GenAI", "short": "GenAI fundamentals", "weight": 24}, {"id": 3, "name": "Applications of Foundation Models", "short": "Foundation model apps", "weight": 28}, {"id": 4, "name": "Guidelines for Responsible AI", "short": "Responsible AI", "weight": 14}, {"id": 5, "name": "Security, Compliance, and Governance for AI Solutions", "short": "Security & governance", "weight": 14}], "sections": [{"id": "s0", "no": "0", "title": "Setup", "groups": [{"items": [{"id": "e-guide", "text": "Read the [AIF-C01 exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html), including the in-scope and out-of-scope services lists."}, {"id": "e-plan", "text": "Follow AWS's [4-step Exam Prep Plan on Skill Builder](https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01)."}, {"id": "e-base", "tag": "optional", "text": "If AWS itself is new to you, start with [AWS Cloud Practitioner Essentials](https://explore.skillbuilder.aws/learn/course/external/view/elearning/134/aws-cloud-practitioner-essentials). The guide assumes basic familiarity with EC2, S3, Lambda, IAM, the shared responsibility model and AWS pricing."}]}]}, {"id": "s1", "no": "1", "title": "Fundamentals of AI and ML", "short": "AI & ML fundamentals", "domain": 1, "groups": [{"title": "Task statements", "items": [{"id": "d1-1", "ts": "1.1", "text": "Explain basic AI concepts and terms", "sub": ["AI vs. ML vs. GenAI vs. deep learning vs. agentic AI.", "Inference types (batch, real-time, asynchronous, serverless), data types, and learning types."]}, {"id": "d1-2", "ts": "1.2", "text": "Identify practical use cases for AI", "sub": ["Where AI adds value, and when it is **not** appropriate.", "Regression, classification, clustering; AWS managed AI services (SageMaker AI, Transcribe, Translate, Comprehend, Lex, Polly); traditional ML vs. foundation models."]}, {"id": "d1-3", "ts": "1.3", "text": "Describe the AI/ML development lifecycle", "sub": ["Pipeline components, model sources and ways to run models in production.", "AWS services per stage, MLOps basics, and model vs. business metrics."]}]}]}, {"id": "s2", "no": "2", "title": "Fundamentals of GenAI", "short": "GenAI fundamentals", "domain": 2, "groups": [{"title": "Task statements", "items": [{"id": "d2-1", "ts": "2.1", "text": "Explain basic GenAI concepts", "sub": ["Tokens, chunking, embeddings, vectors, transformers, multimodal and diffusion models; the FM lifecycle.", "Token-based pricing, context engineering, and agentic AI concepts including MCP and multi-agent patterns."]}, {"id": "d2-2", "ts": "2.2", "text": "GenAI's capabilities and limitations for business problems: advantages, disadvantages such as hallucinations, model selection factors, and business metrics."}, {"id": "d2-3", "ts": "2.3", "text": "AWS infrastructure and services for GenAI apps (Bedrock, SageMaker AI and JumpStart, Amazon Quick, Kiro, Strands Agents, Bedrock AgentCore), their benefits and cost trade-offs."}]}]}, {"id": "s3", "no": "3", "title": "Applications of Foundation Models", "short": "Foundation model apps", "domain": 3, "note": "The heaviest domain.", "groups": [{"title": "Task statements", "items": [{"id": "d3-1", "ts": "3.1", "text": "Design considerations for FM applications", "sub": ["Model selection criteria and inference parameters.", "RAG (Bedrock Knowledge Bases), vector stores on AWS, customization cost trade-offs, and AI agents."]}, {"id": "d3-2", "ts": "3.2", "text": "Choose effective prompt engineering techniques, know their risks (poisoning, hijacking, jailbreaking), and version prompts with Bedrock Prompt Management."}, {"id": "d3-3", "ts": "3.3", "text": "The training and fine-tuning process for FMs, and how to prepare data for it."}, {"id": "d3-4", "ts": "3.4", "text": "Evaluate FM performance: human and benchmark evaluation, metrics such as ROUGE, BLEU, BERTScore and LLM-as-a-judge, and business alignment."}]}, {"title": "Practice", "items": [{"id": "p3-bedrock", "tag": "added", "text": "In the Bedrock console, compare two foundation models on the same prompt and adjust temperature. Note how the outputs differ."}]}]}, {"id": "s4", "no": "4", "title": "Guidelines for Responsible AI", "short": "Responsible AI", "domain": 4, "groups": [{"title": "Task statements", "items": [{"id": "d4-1", "ts": "4.1", "text": "Develop AI systems responsibly", "sub": ["Features of responsible AI, Bedrock Guardrails, sustainable model choice.", "Legal risks of GenAI, dataset characteristics, bias and variance, and tools to monitor them."]}, {"id": "d4-2", "ts": "4.2", "text": "Transparent and explainable models: the difference, tools such as SageMaker Model Cards, safety vs. transparency trade-offs, and human-centered design."}]}]}, {"id": "s5", "no": "5", "title": "Security, Compliance, and Governance for AI Solutions", "short": "Security & governance", "domain": 5, "groups": [{"title": "Task statements", "items": [{"id": "d5-1", "ts": "5.1", "text": "Secure AI systems", "sub": ["AWS security services and features, including IAM, encryption, Macie, PrivateLink, AgentCore Identity, Policy in AgentCore, and Guardrails.", "Data lineage, secure data engineering, prompt injection and data leakage, and hallucination detection."]}, {"id": "d5-2", "ts": "5.2", "text": "Governance and compliance: AWS Config, Inspector, Artifact, CloudTrail and Trusted Advisor; data governance strategies; governance processes such as the Generative AI Security Scoping Matrix."}]}]}, {"id": "s6", "no": "6", "title": "Readiness and logistics", "short": "Readiness", "groups": [{"items": [{"id": "r-practice", "text": "Take the AWS Certification Official Practice Question Set from the exam prep plan."}, {"id": "r-pretest", "text": "Take the AWS Certification Official Pretest to find weak areas."}, {"id": "r-new", "text": "Double-check the topics added in v1.1 (agentic AI, MCP, context engineering, AgentCore). Older prep material may not cover them."}, {"id": "r-gate", "text": "**Booking gate:** every task statement ticked and consistent pretest results."}]}], "out_of_scope": ["Developing or coding AI/ML models or algorithms", "Data or feature engineering", "Hyperparameter tuning or model optimization", "Building and deploying ML pipelines or infrastructure", "Mathematical or statistical analysis of models", "Implementing security or compliance protocols", "Writing governance frameworks or policies"]}], "sources": [{"title": "AWS Certified AI Practitioner page", "url": "https://aws.amazon.com/certification/certified-ai-practitioner/", "note": "duration, cost, languages"}, {"title": "AIF-C01 exam guide", "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"}, {"title": "AIF-C01 exam guide revisions", "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-revisions.html", "note": "v1.1 and v1.2 changes"}, {"title": "AWS Skill Builder exam prep plan", "url": "https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01"}], "_archive": [], "_replaces": {}, "_theme": {"cover": "#232F3E", "ink": "#ED7100"}, "_category_label": "AI"};
 const REPO = "https://github.com/william-herman/cert-study-trackers";
 
 // ---------- Helpers ----------
@@ -378,22 +396,27 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 function md(s){
   const codes = [];
   let out = esc(s).replace(/`([^`]+)`/g, (_,c)=>{ codes.push(c); return "\u0000"+(codes.length-1)+"\u0000"; });
-  out = out.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_,t,u)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>');
+  out = out.replace(/\[([^\]]+)\]\(((?:https?:|\.\.\/)[^)\s]+)\)/g, (_,t,u)=>'<a href="'+u+'"'+(u.startsWith("http")?' target="_blank" rel="noopener"':'')+'>'+t+'</a>');
   out = out.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
   out = out.replace(/\*([^*]+)\*/g,"<em>$1</em>");
   return out.replace(/\u0000(\d+)\u0000/g, (_,i)=>"<code>"+codes[+i]+"</code>");
 }
-const TAG_STYLE = {added:"added", optional:"opt"};
-(CERT.tag_legend||[]).forEach(l => { const st = {added:"added", optional:"opt", ex:"ex"}[l.style]; if (st && !String(l.tag).includes("–")) TAG_STYLE[l.tag] = st; });
-const tagHtml = t => !t ? "" : '<span class="tag '+(TAG_STYLE[t]||"ex")+'">'+esc(t)+'</span>';
-const fmtDate = iso => { try { return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"}); } catch(e){ return ""; } };
-const fmtLong = ymd => { try { const [y,m,d]=ymd.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); } catch(e){ return ymd; } };
-
+const plain = s => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[*`]/g,"");
+const ICON = {
+  chev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+  info: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+};
+const fmtDay = iso => { try { return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"}); } catch(e){ return ""; } };
+const fmtLong = ymd => { try { const [y,m,d]=String(ymd).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); } catch(e){ return ymd; } };
+const ago = iso => { const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : d < 30 ? d+" days ago" : "on "+fmtDay(iso); };
 const TIERS = {
   "field-validated": ["Field-validated", "The author has passed this certification and checked the list against that experience."],
   "source-traced":   ["Source-traced", "Built from the official sources listed below. The author has not taken this exam yet, so treat it as a structured reading of the blueprint, not a tested plan."],
   "peer-reviewed":   ["Peer-reviewed", "Built from official sources and reviewed by someone who holds the certification."]
 };
+const TAGS = {}; (CERT.tag_legend||[]).forEach(l => TAGS[l.tag] = l);
+const tagHtml = t => !t ? "" : '<span class="tg'+((TAGS[t]&&TAGS[t].style==="added")||t==="added"?' added':'')+'">('+esc(t)+')</span> ';
 
 const SECS = CERT.sections || [];
 const OBJ = CERT.objectives && CERT.objectives.items ? CERT.objectives : null;
@@ -402,15 +425,16 @@ const VER = v => /^\d+(\.\d+)+$/.test(String(v)) ? "v"+v : String(v);
 const DLABEL = CERT.domain_label || "Domain";
 const WDEC = DOMAINS.some(d => d.weight != null && d.weight % 1 !== 0);
 const WFMT = w => WDEC ? Number(w).toFixed(1) : String(w);
-const DNAME = d => d.label || (DLABEL+" "+d.id);
-const DABBR = DLABEL.split(/\s+/).map(w=>w[0]).join("").toUpperCase();
 const KEY = "cst:"+CERT.slug;
+const REPL = CERT._replaces || {};
+const ARCH = CERT._archive || [];
 
 // Every checkable id and which domain it counts toward
 const ALL = [];
-SECS.forEach(sec => sec.groups.forEach(g => g.items.forEach(it => ALL.push({id:it.id, domain:sec.domain||null, optional:it.tag==="optional"}))));
-if (OBJ) OBJ.items.forEach(o => ALL.push({id:"ts-"+o.id, domain:(o.domain!=null?o.domain:(Number(String(o.id).split(".")[0])||null)), optional:false}));
+SECS.forEach(sec => sec.groups.forEach(g => g.items.forEach(it => ALL.push({id:it.id, text:it.text, sec:sec.id, domain:sec.domain||null, optional:it.tag==="optional"}))));
+if (OBJ) OBJ.items.forEach(o => ALL.push({id:"ts-"+o.id, text:o.name, sec:"cov", domain:(o.domain!=null?o.domain:(Number(String(o.id).split(".")[0])||null)), optional:false}));
 const required = ALL.filter(x=>!x.optional);
+const CUR = new Set(ALL.map(x=>x.id));
 
 // ---------- State ----------
 let done = {}, filter = "all";
@@ -419,144 +443,223 @@ try { filter = localStorage.getItem(KEY+":filter") || "all"; } catch(e){}
 function save(){
   const el = document.getElementById("save");
   try { localStorage.setItem(KEY+":done", JSON.stringify(done)); el.textContent = "Saved on this device"; el.dataset.state = "ok"; }
-  catch(e){ el.textContent = "Not saved: browser storage is off"; el.dataset.state = "local"; }
+  catch(e){ el.textContent = "Not saved: browser storage is off in this browser"; el.dataset.state = "local"; }
 }
+
+// ---------- Carry ticks across tracker updates ----------
+// A new item that `replaces` old ones is ticked when every item it replaces was ticked. Old ticks are never deleted,
+// so anything that didn't carry over still shows in the Archived section.
+let carried = 0;
+Object.keys(REPL).forEach(n => {
+  const olds = REPL[n];
+  if (!done[n] && olds.length && olds.every(o => done[o])) { done[n] = olds.map(o => done[o]).sort().pop(); carried++; }
+});
+if (carried) save();
+const archivedTicked = () => ARCH.filter(a => done[a.id] && !(a.into && done[a.into]));
+const VERSION = String(CERT.blueprint.version)+"|"+CERT.last_checked;
 
 // ---------- Static parts ----------
 function renderStatic(){
-  document.getElementById("hdrCode").textContent = CERT.issuer;
-  document.body.dataset.cat = CERT.category || "";
-  document.getElementById("hdrTitle").textContent = CERT.code+" Study Tracker";
-  document.getElementById("crumbCur").textContent = CERT.code;
-
   const t = TIERS[CERT.confidence] || [CERT.confidence, ""];
-  document.getElementById("meta").innerHTML =
-    '<span class="tier '+esc(CERT.confidence)+'">'+esc(t[0])+'</span>'+
-    '<span>'+esc(CERT.name)+'</span><span class="sep">|</span>'+
-    '<span>Traces to '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+'</span><span class="sep">|</span>'+
-    '<span>Last checked '+esc(fmtLong(CERT.last_checked))+'</span>';
+  document.title = CERT.code+" Study Tracker";
+  document.getElementById("crumbCur").textContent = CERT.code;
+  document.getElementById("topCode").textContent = CERT.code;
+  const th = CERT._theme || {};
+  document.getElementById("strip").style.setProperty("--ink", th.ink || "var(--primary)");
+  document.getElementById("kicker").innerHTML = '<span class="dot '+esc(CERT.category)+'"></span>'+esc(CERT._category_label||"")+', '+esc(CERT.issuer)+(CERT.level?', '+esc(CERT.level):'');
+  document.getElementById("title").textContent = CERT.name;
+  document.getElementById("facts").innerHTML =
+    '<span>'+esc(CERT.code)+'</span><span>Traces to '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+'</span>'+
+    '<span>Checked '+esc(fmtLong(CERT.last_checked))+'</span><span>'+esc(t[0])+'</span>';
+  document.getElementById("trust").innerHTML = '<strong>'+esc(t[0])+':</strong> '+esc(t[1])+' Hold this certification? <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a>.';
 
-  const age = (Date.now() - new Date(CERT.last_checked+"T00:00:00").getTime()) / 864e5;
-  if (age > 180) document.getElementById("stale").innerHTML = '<div class="stale">This list was last checked against the official sources more than six months ago. Confirm the current version of the '+esc(CERT.blueprint.title)+' before relying on it, and <a href="'+issueUrl()+'" target="_blank" rel="noopener">report anything that changed</a>.</div>';
-
-  let intro = "";
   const parts = [];
-  if (CERT.snapshot) parts.push('<div><h2>'+esc(CERT.snapshot.title||"Snapshot")+'</h2><ul>'+CERT.snapshot.items.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>');
-  if (CERT.lens) parts.push('<div class="lens"><h2>'+esc(CERT.lens.title)+'</h2>'+(CERT.lens.intro?'<p>'+md(CERT.lens.intro)+'</p>':'')+(Array.isArray(CERT.lens.body)?'<ul>'+CERT.lens.body.map(x=>'<li>'+md(x)+'</li>').join('')+'</ul>':(CERT.lens.body?'<p>'+md(CERT.lens.body)+'</p>':''))+(CERT.lens.prompts||[]).map(q=>'<q>'+esc(q)+'</q>').join("")+'</div>');
-  if (parts.length) intro = '<div class="intro'+(parts.length===1?' single':'')+'">'+parts.join("")+'</div>';
-  intro += '<p class="tier-note"><strong>'+esc(t[0])+':</strong> '+esc(t[1])+'</p>';
-  intro += '<p class="review-cta">Hold this certification? <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a></p>';
-  document.getElementById("intro").innerHTML = intro;
+  if (CERT.snapshot) parts.push('<div><h3>'+esc(CERT.snapshot.title||"Snapshot")+'</h3><ul>'+CERT.snapshot.items.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>');
+  if (CERT.lens) parts.push('<div class="lens"><h3>'+esc(CERT.lens.title)+'</h3>'+(CERT.lens.intro?'<p>'+md(CERT.lens.intro)+'</p>':'')+(Array.isArray(CERT.lens.body)?'<ul>'+CERT.lens.body.map(x=>'<li>'+md(x)+'</li>').join('')+'</ul>':(CERT.lens.body?'<p>'+md(CERT.lens.body)+'</p>':''))+(CERT.lens.prompts||[]).map(q=>'<q>'+esc(q)+'</q>').join("")+'</div>');
+  if (parts.length) document.getElementById("intro").innerHTML = '<div class="intro'+(parts.length===1?' single':'')+'">'+parts.join("")+'</div>';
+  else document.getElementById("introPanel").hidden = true;
 
-  const legend = (CERT.tag_legend||[]).map(l=>'<span class="tag '+(TAG_STYLE[l.style]||"ex")+'">'+esc(l.tag)+'</span> '+esc(l.meaning)).join(" · ");
-  document.getElementById("foot").innerHTML = '<div class="site-foot">'+
-    '<p>Built from the official '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+(CERT.blueprint.published?' ('+esc(CERT.blueprint.published)+')':'')+' and the sources in section B, checked '+esc(fmtLong(CERT.last_checked))+'.'+(legend?' Tags: '+legend+'.':'')+'</p>'+
-    '<p>Not affiliated with or endorsed by '+esc(CERT.issuer)+'. Contains no exam questions or exam content. Where this page and the official guide disagree, the guide wins. <a href="'+issueUrl()+'" target="_blank" rel="noopener">Report outdated content</a> · <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a> · <a href="../">All trackers</a> · <a href="'+REPO+'" target="_blank" rel="noopener">Source on GitHub</a></p>'+
-    '<p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Your ticks are stored only in this browser.</p></div>';
+  // Notices: tracker updated since this visitor's last visit, and stale content.
+  let notes = "";
+  let seen = null; try { seen = localStorage.getItem(KEY+":seen"); } catch(e){}
+  const hasTicks = Object.keys(done).length > 0;
+  if (CERT.update && hasTicks && seen !== VERSION) {
+    const moved = archivedTicked().length;
+    notes += '<div class="notice" id="updNote">'+ICON.info+'<div><p><strong>This tracker was updated on '+esc(fmtLong(CERT.update.date))+'.</strong> '+esc(CERT.update.note)+' '+
+      'Your ticks were kept'+(carried?': '+carried+' carried over to the new items':'')+(moved?(carried?', and ':': ')+moved+' moved to Archived at the bottom of the page':'')+'.</p>'+
+      '<button type="button" class="btn" id="updOk">Got it</button></div></div>';
+  } else { try { localStorage.setItem(KEY+":seen", VERSION); } catch(e){} }
+  const age = (Date.now() - new Date(CERT.last_checked+"T00:00:00").getTime()) / 864e5;
+  if (age > 180) notes += '<div class="notice stale">'+ICON.info+'<div><p>This list was last checked against the official sources more than six months ago. Confirm the current version of the '+esc(CERT.blueprint.title)+' before relying on it, and <a href="'+issueUrl()+'" target="_blank" rel="noopener">report anything that changed</a>.</p></div></div>';
+  document.getElementById("notices").innerHTML = notes;
+  const ok = document.getElementById("updOk");
+  if (ok) ok.addEventListener("click", () => { try { localStorage.setItem(KEY+":seen", VERSION); } catch(e){} document.getElementById("updNote").remove(); });
+
+  document.getElementById("foot").innerHTML =
+    '<p>Built from the official '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+(CERT.blueprint.published?' ('+esc(CERT.blueprint.published)+')':'')+' and the sources listed above, checked '+esc(fmtLong(CERT.last_checked))+'.</p>'+
+    '<p>Not affiliated with or endorsed by '+esc(CERT.issuer)+'. Contains no exam questions or exam content. Where this page and the official guide disagree, the guide wins. <a href="'+issueUrl()+'" target="_blank" rel="noopener">Report outdated content</a>. <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a>. <a href="'+REPO+'" target="_blank" rel="noopener">Source on GitHub</a>.</p>'+
+    '<p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Your ticks are stored only in this browser.</p>';
 }
 function reviewUrl(){ return REPO+"/issues/new?template=peer-review.yml&title="+encodeURIComponent("["+CERT.code+"] Peer review"); }
 function issueUrl(){ return REPO+"/issues/new?template=outdated-content.md&title="+encodeURIComponent("["+CERT.code+"] Outdated: "); }
 
-// ---------- Dynamic parts ----------
-function itemHtml(it){
-  const d = done[it.id];
-  const sub = it.sub ? '<ul class="sub">'+it.sub.map(x=>"<li>"+md(x)+"</li>").join("")+"</ul>" : "";
-  const ts = it.ts ? '<span class="tag ts">'+esc(it.ts)+'</span>' : "";
-  return '<li class="item'+(d?' done':'')+'" data-id="'+esc(it.id)+'"><input type="checkbox" id="cb-'+esc(it.id)+'"'+(d?' checked':'')+'>'+
-    '<label for="cb-'+esc(it.id)+'"><span class="t">'+ts+tagHtml(it.tag)+md(it.text)+'</span>'+sub+
-    (d?'<span class="when">Done '+fmtDate(d)+'</span>':'')+'</label></li>';
-}
+// ---------- Checklist ----------
 const visible = id => filter==="all" || (filter==="done" ? !!done[id] : !done[id]);
 const domainOf = id => DOMAINS.find(d=>d.id===id);
-const secIds = sec => sec.groups.flatMap(g=>g.items.map(i=>i.id));
+const secReq = sec => sec.groups.flatMap(g=>g.items.filter(i=>i.tag!=="optional").map(i=>i.id));
+const openState = {};
+let justFinished = null;
+
+function itemHtml(id, textHtml, extra){
+  const d = done[id];
+  return '<li class="item'+(d?' done':'')+'" data-id="'+esc(id)+'"><label><input type="checkbox" id="cb-'+esc(id)+'"'+(d?' checked':'')+'>'+
+    '<span><span class="t">'+textHtml+'</span>'+(extra||"")+(d?'<span class="when">Done '+fmtDay(d)+'</span>':'')+'</span></label></li>';
+}
+function summary(id, title, sub, n, total){
+  const full = total && n===total;
+  return '<summary><span class="tw">'+ICON.chev+'</span><span><h2>'+esc(title)+'</h2>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</span>'+
+    '<span class="c">'+(total==null?'':full?'<span class="ok">'+ICON.check+'Complete</span>':n+' of '+total+'<span class="track"><i style="--f:'+(total?n/total:0)+'"></i></span>')+'</span></summary>';
+}
+// By default only the section holding the next unticked item is open; finished sections stay folded.
+function isOpen(id, full){
+  if (id in openState) return openState[id];
+  const nx = required.find(x=>!done[x.id]);
+  return !full && !!nx && nx.sec === id;
+}
 
 function renderSections(){
   let h = "";
   SECS.forEach(sec => {
-    const ids = secIds(sec), n = ids.filter(i=>done[i]).length, dom = sec.domain ? domainOf(sec.domain) : null;
-    h += '<section class="sec" id="'+esc(sec.id)+'"><div class="sec-head"><span class="no">'+esc(sec.no)+'</span><h2>'+esc(sec.title)+'</h2>'+
-      (dom?'<span class="wt">'+esc(DNAME(dom))+(dom.weight!=null?' · '+WFMT(dom.weight)+'%':'')+'</span>':'')+'<span class="cnt">'+n+' / '+ids.length+'</span></div>';
+    const req = secReq(sec), n = req.filter(i=>done[i]).length, full = req.length>0 && n===req.length, dom = sec.domain ? domainOf(sec.domain) : null;
+    const sub = dom ? (dom.label || DLABEL+" "+dom.id)+(dom.weight!=null?', '+WFMT(dom.weight)+'% of the exam':'') : "";
+    h += '<details class="sec" id="'+esc(sec.id)+'"'+(isOpen(sec.id, full)?' open':'')+'>'+summary(sec.id, sec.title, sub, n, req.length)+'<div class="sec-body">';
+    if (justFinished===sec.id) h += '<p class="done-msg" role="status">'+ICON.check+'Section complete. Nice work.</p>';
     if (sec.note) h += '<p class="sec-note">'+md(sec.note)+'</p>';
     if (sec.callout) h += '<div class="callout">'+md(sec.callout)+'</div>';
     sec.groups.forEach(g => {
       const vis = g.items.filter(i=>visible(i.id));
       h += '<div class="group">'+(g.title?'<h3>'+esc(g.title)+'</h3>':'')+'<ul class="items">'+
-        (vis.length ? vis.map(itemHtml).join("") : '<li class="hidden-note">'+(filter==="done"?"Nothing ticked here yet.":"All done in this group.")+'</li>')+'</ul></div>';
+        (vis.length ? vis.map(it => itemHtml(it.id, (it.ts?'<span class="ts">'+esc(it.ts)+'</span>':'')+tagHtml(it.tag)+md(it.text),
+          it.sub ? '<ul class="subl">'+it.sub.map(x=>"<li>"+md(x)+"</li>").join("")+"</ul>" : "")).join("")
+          : '<li class="hidden-note">'+(filter==="done"?"Nothing ticked here yet.":"Everything in this group is done.")+'</li>')+'</ul></div>';
     });
-    if (sec.skip) h += '<div class="skip"><h3>Skip or skim</h3><ul>'+sec.skip.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>';
+    if (sec.skip) h += '<div class="group skip"><h3>Skip or skim</h3><ul>'+sec.skip.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>';
     if (sec.out_of_scope) h += '<div class="group"><h3>Out of scope: don\'t study these</h3><ul class="oos">'+sec.out_of_scope.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>';
-    h += '</section>';
+    h += '</div></details>';
   });
-
   if (OBJ){
-    const cn = OBJ.items.filter(o=>done["ts-"+o.id]).length;
-    h += '<section class="sec" id="cov"><div class="sec-head"><span class="no">A</span><h2>'+esc(OBJ.title||"Objective coverage")+'</h2><span class="cnt">'+cn+' / '+OBJ.items.length+'</span></div>'+
-      (OBJ.note?'<p class="sec-note">'+md(OBJ.note)+'</p>':'')+'<ul class="items cov" style="border:0;background:none">';
-    OBJ.items.forEach(o => {
-      const id = "ts-"+o.id; if (!visible(id)) return; const d = done[id];
-      h += '<li class="item'+(d?' done':'')+'" data-id="'+esc(id)+'"><input type="checkbox" id="cb-'+esc(id)+'"'+(d?' checked':'')+'><label for="cb-'+esc(id)+'"><span class="t"><span class="tag ts">'+esc(o.id)+'</span>'+md(o.name)+'</span>'+(o.where?'<span class="where">'+esc(o.where)+'</span>':'')+'</label></li>';
-    });
-    h += '</ul></section>';
+    const cn = OBJ.items.filter(o=>done["ts-"+o.id]).length, full = cn===OBJ.items.length;
+    h += '<details class="sec" id="cov"'+(isOpen("cov", full)?' open':'')+'>'+summary("cov", OBJ.title||"Objective coverage", "", cn, OBJ.items.length)+'<div class="sec-body">'+
+      (OBJ.note?'<p class="sec-note">'+md(OBJ.note)+'</p>':'')+'<ul class="items">';
+    OBJ.items.forEach(o => { const id = "ts-"+o.id; if (visible(id)) h += itemHtml(id, '<span class="ts">'+esc(o.id)+'</span>'+md(o.name), o.where?'<span class="where">'+esc(o.where)+'</span>':''); });
+    h += '</ul></div></details>';
   }
-
-  h += '<section class="sec" id="res"><div class="sec-head"><span class="no">B</span><h2>Official sources</h2></div><ul class="res">'+
-    (CERT.sources||[]).map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>'+(r.note?' · <span style="color:var(--muted)">'+esc(r.note)+'</span>':'')+'</li>').join("")+'</ul></section>';
+  h += '<details class="sec" id="res"'+(isOpen("res", true)?' open':'')+'>'+summary("res", "Official sources", "", 0, null)+'<div class="sec-body"><ul class="res">'+
+    (CERT.sources||[]).map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>'+(r.note?' <span class="n">('+esc(r.note)+')</span>':'')+'</li>').join("")+'</ul></div></details>';
   document.getElementById("sections").innerHTML = h;
+  justFinished = null;
+
+  const arch = archivedTicked();
+  document.getElementById("archive").innerHTML = !arch.length ? "" :
+    '<details class="sec archive" id="arch"'+(isOpen("arch", true)?' open':'')+'>'+summary("arch", "Archived", arch.length+(arch.length===1?' item you ticked is':' items you ticked are')+' no longer in the current guide', 0, null)+
+    '<div class="sec-body"><p class="sec-note">Kept so you don\'t lose your record. These don\'t count toward your progress.</p><ul class="items">'+
+    arch.map(a => { const into = a.into ? ALL.find(x=>x.id===a.into) : null;
+      const why = into ? 'Now part of "'+esc(plain(into.text).slice(0,90))+'". Tick that item once you\'ve covered the rest of it.' : (a.reason ? esc(a.reason) : 'Removed in the '+esc(VER(CERT.blueprint.version))+' update.');
+      return itemHtml(a.id, md(a.text), '<span class="why">'+why+'</span>'); }).join("")+'</ul></div></details>';
 }
 
-function renderMeters(){
-  let h = "";
-  DOMAINS.forEach((d,i) => {
-    const ids = required.filter(x=>x.domain===d.id), n = ids.filter(x=>done[x.id]).length, pct = ids.length ? Math.round(n/ids.length*100) : 0;
-    const sec = SECS.find(s=>s.domain===d.id);
-    h += '<button type="button" class="meter'+(i===0&&DOMAINS.length%2?' d1':'')+'" data-go="'+(sec?esc(sec.id):"")+'"><span class="w'+(d.weight!=null?'':' lbl')+'">'+(d.weight!=null?WFMT(d.weight)+'%<small>'+esc(DABBR)+d.id+'</small>':esc(DNAME(d)))+'</span><span class="n">'+esc(d.short||d.name)+'</span>'+
-      '<span class="bar"><i style="width:'+pct+'%"></i></span><span class="c">'+n+' / '+ids.length+' · '+pct+'%</span></button>';
-  });
-  const m = document.getElementById("meters");
-  m.innerHTML = h;
-  if (DOMAINS.length) m.style.setProperty("--cols", DOMAINS.length > 5 ? Math.ceil(DOMAINS.length / 2) : DOMAINS.length);
+function renderProgress(){
+  const n = required.filter(x=>done[x.id]).length, total = required.length, pct = total ? Math.round(n/total*100) : 0;
+  const ring = document.getElementById("ring");
+  ring.style.setProperty("--p", pct); ring.classList.toggle("full", n===total && total>0);
+  ring.innerHTML = n===total && total ? ICON.check : pct+"%"; ring.setAttribute("aria-label", pct+"% done");
+  document.getElementById("progH").textContent = n===total && total ? "All "+total+" done. Ready to book?" : n ? n+" of "+total+" done" : "0 of "+total+" done";
+  const stamps = required.map(x=>done[x.id]).filter(Boolean).sort();
+  document.getElementById("progSub").textContent = n===total && total ? "Every item is ticked. Check the logistics section, then schedule your exam." :
+    n ? (total-n)+" to go. Last ticked "+ago(stamps[stamps.length-1])+"." : "Tick items as you study. Start with the first section below.";
+  document.getElementById("topNum").textContent = n+" of "+total;
+  document.getElementById("topBar").style.setProperty("--f", total ? n/total : 0);
 
-  const n = required.filter(x=>done[x.id]).length;
-  document.getElementById("ovBar").style.width = (required.length ? n/required.length*100 : 0)+"%";
-  document.getElementById("ovNum").textContent = n+" / "+required.length+" done";
+  // Streak across this tracker's ticks
+  const days = new Set(Object.values(done).map(d => new Date(d).toDateString()));
+  let s = 0; const dt = new Date(); if (!days.has(dt.toDateString())) dt.setDate(dt.getDate()-1);
+  while (days.has(dt.toDateString())) { s++; dt.setDate(dt.getDate()-1); }
+  const st = document.getElementById("streak"); st.hidden = s < 2; st.querySelector("span").textContent = s+"-day streak";
 
-  const nav = SECS.map(s=>{ const ids = secIds(s); return [s.id, s.no+" "+(s.short||s.title), ids.filter(i=>done[i]).length, ids.length]; });
-  if (OBJ) nav.push(["cov","A "+(OBJ.short||"Coverage"), OBJ.items.filter(o=>done["ts-"+o.id]).length, OBJ.items.length]);
-  nav.push(["res","B Sources", null, null]);
-  document.getElementById("nav").innerHTML = nav.map(([id,t,a,b])=>'<a href="#'+esc(id)+'" class="'+(b&&a===b?'full':'')+'"><span>'+esc(t)+'</span>'+(b?'<span class="k">'+a+'/'+b+'</span>':'')+'</a>').join("");
+  const next = required.find(x=>!done[x.id]);
+  document.getElementById("next").innerHTML = next ? '<div><span class="lbl">Up next</span><b>'+esc(plain(next.text).slice(0,110))+'</b></div><button type="button" class="btn primary" id="goNext" data-id="'+esc(next.id)+'">Go to item</button>' : "";
+  document.getElementById("next").hidden = !next;
+
+  const dp = document.getElementById("domPanel");
+  dp.hidden = !DOMAINS.length;
+  document.getElementById("doms").innerHTML = DOMAINS.map(d => {
+    const ids = required.filter(x=>x.domain===d.id), k = ids.filter(x=>done[x.id]).length, sec = SECS.find(s=>s.domain===d.id);
+    return '<li><button type="button" class="dom" data-go="'+(sec?esc(sec.id):"")+'"><span class="dn">'+esc(d.short||d.name)+'<small>'+(d.label?esc(d.label):esc(DLABEL)+' '+d.id)+', '+k+' of '+ids.length+' done</small></span>'+
+      '<span class="track"><i style="--f:'+(ids.length?k/ids.length:0)+'"></i></span><span class="w">'+(d.weight!=null?WFMT(d.weight)+'%':'')+'</span></button></li>';
+  }).join("");
 }
-function renderAll(){ renderSections(); renderMeters(); }
+function renderAll(){ renderSections(); renderProgress(); }
 
 // ---------- Events ----------
-document.getElementById("sections").addEventListener("change", e => {
+function goTo(id){
+  const it = ALL.find(x=>x.id===id); if (!it) return;
+  if (filter==="done") setFilter("all");
+  openState[it.sec] = true; renderSections();
+  const li = document.querySelector('.item[data-id="'+CSS.escape(id)+'"]'); if (!li) return;
+  li.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"), 1600);
+  li.querySelector("input").focus({preventScroll:true});
+}
+document.getElementById("sections").addEventListener("change", onTick);
+document.getElementById("archive").addEventListener("change", onTick);
+function onTick(e){
   const cb = e.target.closest('input[type="checkbox"]'); if (!cb) return;
-  const id = cb.closest(".item").dataset.id;
+  const id = cb.closest(".item").dataset.id, it = ALL.find(x=>x.id===id);
+  const before = it ? SECS.find(s=>s.id===it.sec) : null, wasFull = before ? secReq(before).every(i=>done[i]) : false;
   if (cb.checked) done[id] = new Date().toISOString(); else delete done[id];
+  if (before && !wasFull && secReq(before).length && secReq(before).every(i=>done[i])) { justFinished = before.id; openState[before.id] = true; }
   const y = window.scrollY; renderAll(); window.scrollTo(0, y);
   const again = document.getElementById("cb-"+id); if (again) again.focus({preventScroll:true});
   save();
-});
-document.getElementById("meters").addEventListener("click", e => {
+}
+document.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.sec")) openState[d.id] = d.open; }, true);
+document.getElementById("next").addEventListener("click", e => { const b = e.target.closest("#goNext"); if (b) goTo(b.dataset.id); });
+document.getElementById("doms").addEventListener("click", e => {
   const b = e.target.closest("[data-go]"); if (!b || !b.dataset.go) return;
-  const el = document.getElementById(b.dataset.go); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  openState[b.dataset.go] = true; renderSections();
+  const el = document.getElementById(b.dataset.go); if (el) { el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); el.querySelector("summary").focus({preventScroll:true}); }
 });
+document.getElementById("expandAll").addEventListener("click", e => {
+  const anyClosed = [...document.querySelectorAll("#sections details.sec")].some(d=>!d.open);
+  document.querySelectorAll("#sections details.sec").forEach(d => { openState[d.id] = anyClosed; d.open = anyClosed; });
+  e.currentTarget.textContent = anyClosed ? "Collapse all" : "Expand all";
+});
+function setFilter(f){
+  filter = f;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f===f)));
+  try { localStorage.setItem(KEY+":filter", f); } catch(e){}
+  if (f !== "all") document.querySelectorAll("#sections details.sec").forEach(d => openState[d.id] = true);
+  renderSections();
+}
 document.querySelectorAll(".seg button").forEach(b => {
   b.setAttribute("aria-pressed", String(b.dataset.f===filter));
-  b.addEventListener("click", () => {
-    filter = b.dataset.f;
-    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
-    try { localStorage.setItem(KEY+":filter", filter); } catch(e){}
-    renderSections();
-  });
+  b.addEventListener("click", () => setFilter(b.dataset.f));
 });
 const resetBox = document.getElementById("resetBox");
-const showReset = () => { resetBox.innerHTML = '<button type="button" class="reset" id="resetBtn">Reset progress</button>'; };
+const showReset = () => { resetBox.innerHTML = '<button type="button" class="btn quiet" id="resetBtn">Reset progress</button>'; };
 resetBox.addEventListener("click", e => {
-  const t = e.target;
-  if (t.id==="resetBtn"){ resetBox.innerHTML = '<div class="confirm"><span>Clear every tick?</span><button type="button" class="danger" id="resetYes">Clear all</button><button type="button" id="resetNo">Cancel</button></div>'; document.getElementById("resetNo").focus(); }
-  else if (t.id==="resetYes"){ done = {}; renderAll(); save(); showReset(); }
-  else if (t.id==="resetNo"){ showReset(); }
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id==="resetBtn"){
+    const n = Object.keys(done).length;
+    resetBox.innerHTML = '<div class="confirm" role="group" aria-label="Confirm reset"><span>Clear all '+n+' tick'+(n===1?'':'s')+' in '+esc(CERT.code)+'? This can\'t be undone.</span><button type="button" class="btn" id="resetNo">Cancel</button><button type="button" class="btn danger" id="resetYes">Clear '+esc(CERT.code)+' progress</button></div>';
+    document.getElementById("resetNo").focus();
+  }
+  else if (t.id==="resetYes"){ done = {}; renderAll(); save(); showReset(); document.getElementById("resetBtn").focus(); }
+  else if (t.id==="resetNo"){ showReset(); document.getElementById("resetBtn").focus(); }
 });
+resetBox.addEventListener("keydown", e => { if (e.key==="Escape" && document.getElementById("resetNo")) { showReset(); document.getElementById("resetBtn").focus(); } });
+const bar = document.getElementById("topbar");
+addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 160), {passive:true});
 
 renderStatic();
 renderAll();

@@ -4,48 +4,80 @@ code: CCAR-P
 name: Claude Certified Architect – Professional
 issuer: Anthropic
 category: ai
+level: Professional
+badge: 'CCAR-P'
 kind: exam
 confidence: source-traced
 blueprint:
   title: CCAR-P Exam Guide
-  version: '1.0'
-  published: July 2026
-last_checked: '2026-10-09'
-summary: >-
-  Study plan for the professional-level Claude architect exam: all 38 objectives across seven weighted domains,
-  the prep course, an end-to-end build with RAG, evals and observability, and the exam rules.
+  version: '1.1'
+  published: effective December 7, 2026
+last_checked: '2026-12-06'
+summary: 'Study plan for the professional-level Claude architect exam (guide v1.1, effective December 7, 2026): all 39 skills
+  across seven weighted domains, the prep course, an end-to-end production build, and the exam rules.'
 snapshot:
   title: Exam snapshot
   items:
-  - 63 items in 120 minutes
-  - Multiple-choice and **multiple-response**; each item says how many to pick
+  - '**70 items in 120 minutes**: 60 scored and 10 unscored, which aren''t identified'
+  - Scenario-based multiple choice; each item says how many responses to select
   - Scaled 100–1,000, **720 to pass**, with percent-correct by domain
   - $175 USD, proctored by Pearson VUE online or at a test center
-  - 'No prerequisites. Recommended: 3+ years in systems architecture and 6+ months with Claude or similar LLMs in production'
+  - No prerequisites. CCAR-F is recommended preparation, and its scope is assumed knowledge
+  - Intended for 3+ years in systems architecture or platform engineering and 6+ months with Claude in production
   - Valid 12 months; on-time renewal is a **free** online assessment
 lens:
   title: The lens for every question
   intro: 'From the reasoning behind the guide''s sample questions:'
   body:
-  - Remove what isn't needed before you guard it. Least privilege means taking away capabilities a role doesn't use; logging and confirmations are compensating controls, not the fix.
-  - Optimize without losing what matters. Put stable content first and cache it, rather than truncating required context or downsizing the model blindly.
-  - Diagnose from what changed. If answers went wrong right after a document refresh, look at retrieval and indexing before blaming the model.
+  - Remove what isn't needed before you guard it. Least privilege means taking away capabilities a role doesn't use; logging
+    and confirmations are compensating controls, not the fix.
+  - Optimize without losing what matters. Put stable content first and cache it, rather than truncating required context or
+    downsizing the model blindly.
+  - Diagnose from what changed. If answers went wrong right after a document refresh, look at retrieval and indexing before
+    blaming the model.
   prompts:
   - What's the root cause, given what actually changed?
   - Does this remove the risk, or just watch it?
   - Which option keeps quality while cutting cost or latency?
 domains:
-- {id: 1, name: Solution Design & Architecture, short: Solution Design, weight: 17}
-- {id: 2, name: 'Claude Models, Prompting & Context Engineering', short: Models & Prompting, weight: 13}
-- {id: 3, name: Integration, short: Integration, weight: 19}
-- {id: 4, name: 'Evaluation, Testing & Optimization', short: Evaluation & Optimization, weight: 16}
-- {id: 5, name: 'Governance, Safety & Risk Management', short: Governance & Risk, weight: 14}
-- {id: 6, name: Stakeholder Communication & Lifecycle Management, short: Stakeholders & Lifecycle, weight: 14}
-- {id: 7, name: Developer Productivity & Operational Enablement, short: Developer Enablement, weight: 7}
+- id: 1
+  name: Solution Design and Architecture
+  short: Solution Design
+  weight: 18
+- id: 2
+  name: Claude Models, Prompting, and Context Engineering
+  short: Models & Prompting
+  weight: 13
+- id: 3
+  name: Integration
+  short: Integration
+  weight: 21
+- id: 4
+  name: Evaluation, Testing, and Optimization
+  short: Evaluation & Optimization
+  weight: 17
+- id: 5
+  name: Governance, Safety, and Risk Management
+  short: Governance & Risk
+  weight: 16
+- id: 6
+  name: Stakeholder Communication and Lifecycle Management
+  short: Stakeholders & Lifecycle
+  weight: 7
+- id: 7
+  name: Developer Productivity and Operational Enablement
+  short: Developer Enablement
+  weight: 8
 tag_legend:
-- {tag: guide, style: ex, meaning: preparation steps from section 7 of the exam guide}
-- {tag: added, style: added, meaning: extra hands-on practice for objectives the guide doesn't give an exercise for}
-- {tag: optional, style: optional, meaning: not counted toward progress}
+- tag: guide
+  style: ex
+  meaning: preparation steps from section 7 of the exam guide
+- tag: added
+  style: added
+  meaning: extra hands-on practice for objectives the guide doesn't give an exercise for
+- tag: optional
+  style: optional
+  meaning: not counted toward progress
 sections:
 - id: s0
   'no': '0'
@@ -53,17 +85,18 @@ sections:
   groups:
   - items:
     - id: e-guide
-      text: Read the full [CCAR-P Exam Guide v1.0 (PDF)](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf).
+      text: Read the full [CCAR-P Exam Guide v1.1 (PDF)](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf)
+        cover to cover. It takes effect for exams on or after December 7, 2026.
     - id: e-policies
-      text: >-
-        Read the [Certification Terms and Conditions](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870634%2FCertification+Terms+and+Conditions.pdf)
+      text: Read the [Certification Terms and Conditions](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870634%2FCertification+Terms+and+Conditions.pdf)
         and [Exam Policy](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870704%2FAnthropic+Certification+Exam+Policy.pdf).
     - id: e-self
       tag: guide
-      text: Self-assess against all 38 objectives below. Mark the ones you haven't done in a real system; that's your study order.
+      text: Self-assess against all 39 skills below. Mark the ones you haven't done in a real system; that's your study order.
     - id: e-ccarf
-      tag: optional
-      text: If you hold CCAR-F, revisit its tracker. The Foundations exam is not a prerequisite, but it covers the same ground at a lower level.
+      text: Review the CCAR-F exam guide. The v1.1 guide says that certification's scope is assumed knowledge for this exam.
+        If you hold CCAR-F, revisit its tracker.
+      tag: guide
 - id: s1
   'no': '1'
   title: Free Anthropic courses
@@ -71,8 +104,7 @@ sections:
   - title: The prep course
     items:
     - id: c-prep
-      text: >-
-        Register for the free [Claude Certified Architect – Professional Prep Course](https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional)
+      text: Register for the free [Claude Certified Architect – Professional Prep Course](https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional)
         (5 lessons, about 12 hours).
       sub:
       - '*Claude Platform & Solution Design*: Domains 1 and 2.'
@@ -82,125 +114,306 @@ sections:
       - '*Team Enablement & Operational Productivity*: Domain 7.'
   - title: Courses the certification page recommends
     items:
-    - {id: c-api, text: '[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)'}
-    - {id: c-mcp, text: '[Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol)'}
-    - {id: c-mcp-adv, text: '[Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics)'}
-    - {id: c-cloud, tag: optional, text: Claude with Amazon Bedrock or Claude on Google Cloud, if you deploy through a cloud provider.}
+    - id: c-api
+      text: '[Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)'
+    - id: c-mcp
+      text: '[Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol)'
+    - id: c-mcp-adv
+      text: '[Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/model-context-protocol-advanced-topics)'
+    - id: c-cloud
+      tag: optional
+      text: Claude with Amazon Bedrock or Claude on Google Cloud
+      if you deploy through a cloud provider.: null
 - id: s2
   'no': '2'
-  title: Solution Design & Architecture
+  title: Solution Design and Architecture
   short: Solution Design
   domain: 1
   groups:
-  - title: Objectives to own
+  - title: Skills to own
     items:
-    - {id: d1-1, ts: '1.1', text: Translate business problems into Claude-based AI solutions.}
-    - {id: d1-2, ts: '1.2', text: 'Design end-to-end architectures: input, processing, output and feedback loops.'}
-    - {id: d1-3, ts: '1.3', text: 'Select architectural patterns: workflow, agentic, augmented LLM.'}
-    - {id: d1-4, ts: '1.4', text: Design multi-agent systems and orchestration strategies.}
-    - {id: d1-5, ts: '1.5', text: Apply decomposition techniques to complex problems.}
-    - {id: d1-6, ts: '1.6', text: 'Align solutions to business value: efficiency, transformation, productivity, cost and performance SLAs.'}
+    - id: d1-delegate
+      text: '**Task delegation between Claude and humans:** decide which parts of a business process go to Claude, stay with
+        people, or are shared, justified by reversibility, stakes and accountability.'
+      replaces:
+      - d1-1
+    - id: d1-e2e
+      text: '**End-to-end architecture evaluation:** test a proposed input → processing → output → feedback design against
+        scalability, maintainability and access-control needs, and find the component that fails first under load or a trust
+        condition.'
+      replaces:
+      - d1-2
+    - id: d1-pattern
+      text: '**Architectural pattern selection:** choose among workflow, agentic, augmented-LLM and Skills-based patterns
+        under reuse, governance and risk constraints, and justify the delegation boundary.'
+      replaces:
+      - d1-3
+    - id: d1-orch
+      text: '**Orchestrator and subagent decomposition:** judge a proposed split for a multi-step workload against observability
+        and error-recovery needs, and spot where boundaries, control flow or synthesis will break.'
+      replaces:
+      - d1-4
+      - d1-5
+    - id: d1-value
+      text: '**Value-based architectural decisions:** pick the option that maximizes measurable outcome under a cost or SLA
+        ceiling, weighing efficiency, transformation, productivity, solution cost and performance SLAs.'
+      replaces:
+      - d1-6
+    - id: d1-surface
+      text: '**Deployment surface and agent runtime selection:** choose the surface (Anthropic API, Amazon Bedrock, Google
+        Vertex AI, Microsoft Foundry) and runtime (Messages API loop, self-hosted Agent SDK or headless Claude Code, Claude
+        Managed Agents) under residency, compliance and ownership constraints, and state the trade-offs.'
 - id: s3
   'no': '3'
-  title: Claude Models, Prompting & Context Engineering
+  title: Claude Models, Prompting, and Context Engineering
   short: Models & Prompting
   domain: 2
   groups:
-  - title: Objectives to own
+  - title: Skills to own
     items:
-    - {id: d2-1, ts: '2.1', text: Select Claude models based on trade-offs.}
-    - {id: d2-2, ts: '2.2', text: Design system prompts, templates and guardrails.}
-    - {id: d2-3, ts: '2.3', text: 'Apply prompting techniques: zero-shot, few-shot, chain-of-thought.'}
-    - {id: d2-4, ts: '2.4', text: Optimize context windows and manage token usage.}
-    - {id: d2-5, ts: '2.5', text: 'Implement prompt reuse: caching, modular prompts, Skills.'}
+    - id: d2-tier
+      text: '**Model tier selection:** pick the tier that meets every binding latency, cost and quality constraint, and say
+        why each alternative fails.'
+      replaces:
+      - d2-1
+    - id: d2-sysprompt
+      text: '**System prompt diagnosis and revision:** find the underspecification causing degraded or inconsistent output
+        and revise without over-constraining legitimate variation.'
+      replaces:
+      - d2-2
+    - id: d2-technique
+      text: '**Prompting technique selection:** zero-shot, few-shot, prompted reasoning vs. native thinking, or structured
+        output, matched to the observed failure without wasting tokens.'
+      replaces:
+      - d2-3
+    - id: d2-tokens
+      text: '**Context composition and token economics:** analyze context and caching against a token budget and call volume
+        to cut consumption without losing what the task needs.'
+      replaces:
+      - d2-4
+    - id: d2-cache
+      text: '**Cache breakpoints and reusable packaging:** place cache breakpoints and use modular or Skill-based packaging
+        so stable content comes first and reuse is maximized.'
+      replaces:
+      - d2-5
+    - id: d2-effort
+      text: '**Reasoning effort and context lifecycle:** set reasoning effort and choose context editing, the memory tool
+        or compaction to keep a long-running agent performing within latency and accuracy needs.'
   - title: Practice
     items:
-    - {id: p2-cache, tag: added, text: Reorder a long prompt so stable content comes first, enable prompt caching, and measure time-to-first-token and cost before and after.}
+    - id: p2-cache
+      tag: added
+      text: Reorder a long prompt so stable content comes first
+      enable prompt caching: null
+      and measure time-to-first-token and cost before and after.: null
 - id: s4
   'no': '4'
   title: Integration
   domain: 3
   note: The heaviest domain.
   groups:
-  - title: Objectives to own
+  - title: Skills to own
     items:
-    - {id: d3-1, ts: '3.1', text: Evaluate tool and agent configuration for capability bloat.}
-    - {id: d3-2, ts: '3.2', text: Analyze authentication and authorization requirements to find security gaps.}
-    - {id: d3-3, ts: '3.3', text: Evaluate accuracy-latency trade-offs and justify configuration decisions.}
-    - {id: d3-4, ts: '3.4', text: Analyze observability challenges and choose monitoring strategies at scale.}
-    - {id: d3-5, ts: '3.5', text: Design a RAG pipeline with suitable chunking and indexing.}
-    - {id: d3-6, ts: '3.6', text: Match retrieval strategies to data shape and query pattern.}
-    - {id: d3-7, ts: '3.7', text: 'Choose the integration mechanism: MCP, API or CLI, or agent-to-agent.'}
-    - {id: d3-8, ts: '3.8', text: Evaluate progressive discovery versus a monolithic context strategy.}
+    - id: d3-leastpriv
+      text: '**Least-privilege tool configuration:** remove, scope down or replace tool connections an agent or subagent doesn''t
+        need.'
+      replaces:
+      - d3-1
+    - id: d3-auth
+      text: '**Authentication and authorization posture:** find credential exposure and privilege-escalation risks in an integration
+        design and specify each mitigation.'
+      replaces:
+      - d3-2
+    - id: d3-binding
+      text: '**Relieving the binding performance constraint:** choose the change (retrieval depth, model tier, caching, call
+        pattern) that relieves the dominant accuracy or latency constraint at least cost to the other.'
+      replaces:
+      - d3-3
+    - id: d3-monitor
+      text: '**Instrumentation and monitoring gaps:** work out why a failure went undetected in a scaled agentic system and
+        pick the monitoring that would have caught it.'
+      replaces:
+      - d3-4
+      - d4-6
+    - id: d3-retrieval
+      text: '**Retrieval architecture selection:** choose a pre-built RAG pipeline, agentic search with tools, or full-corpus
+        context from corpus shape, query pattern and cost limits; when indexing, specify contextual retrieval and fallbacks.'
+      replaces:
+      - d3-5
+      - d3-6
+    - id: d3-connect
+      text: '**Connection mechanism selection:** MCP, direct API or CLI, or agent-to-agent handoff, chosen against latency,
+        security and statefulness constraints.'
+      replaces:
+      - d3-7
+    - id: d3-progressive
+      text: '**Progressive discovery vs. monolithic context loading:** pick the strategy whose context economics fit the task''s
+        demands and latency tolerance.'
+      replaces:
+      - d3-8
+    - id: d3-reliability
+      text: '**Production reliability controls:** read error traces or throughput data and add the right control (rate-limit
+        handling, retry and backoff, idempotency for side-effecting tools, fallback routing) without duplicate effects.'
   - title: Practice
     items:
-    - {id: p3-least, tag: added, text: Audit an agent's tool list and remove every tool its role doesn't need. Write down what attack surface that closed.}
+    - id: p3-least
+      tag: added
+      text: Audit an agent's tool list and remove every tool its role doesn't need. Write down what attack surface that closed.
 - id: s5
   'no': '5'
-  title: Evaluation, Testing & Optimization
+  title: Evaluation, Testing, and Optimization
   short: Evaluation
   domain: 4
   groups:
-  - title: Objectives to own
+  - title: Skills to own
     items:
-    - {id: d4-1, ts: '4.1', text: 'Define evaluation metrics: accuracy, latency, cost, safety, security.'}
-    - {id: d4-2, ts: '4.2', text: Design evaluation datasets and test frameworks using mixed methods.}
-    - {id: d4-3, ts: '4.3', text: Run A/B tests and iterate.}
-    - {id: d4-4, ts: '4.4', text: 'Diagnose system issues: prompt failure, hallucinations, model mismatch.'}
-    - {id: d4-5, ts: '4.5', text: Optimize token use, latency and cost-performance trade-offs.}
-    - {id: d4-6, ts: '4.6', text: Monitor performance with logging and observability tools.}
+    - id: d4-coverage
+      text: '**Evaluation coverage gaps:** after a failure reached production, find the missing metric dimension (accuracy,
+        groundedness, latency, cost, safety, security) that would have caught it.'
+      replaces:
+      - d4-1
+    - id: d4-derive
+      text: '**Deriving evaluations from business processes:** pick the part of a business process that validly evaluates
+        a model change, prompt change or release gate, derive the success criterion, and mix test methods to cover real traffic.'
+      replaces:
+      - d4-2
+    - id: d4-judge
+      text: '**LLM-as-judge design and bias:** fix a judge or rubric that disagrees with human review by addressing the responsible
+        bias: position, verbosity, self-preference or judge drift.'
+    - id: d4-experiment
+      text: '**Experimental design for configuration comparison:** design a comparison of two prompt or model configurations
+        within a sample and cost budget, including trials per case to separate real effects from run-to-run variance.'
+      replaces:
+      - d4-3
+    - id: d4-rootcause
+      text: '**Root-cause isolation from logs and traces:** tell prompt failure, retrieval failure, hallucination, tool or
+        subagent error and model mismatch apart, and specify the fix.'
+      replaces:
+      - d4-4
+      - d7-3
+    - id: d4-costlat
+      text: '**Cost and latency optimization:** use cost and latency telemetry, including cache hit rates, to cut spend or
+        latency without dropping below the quality floor.'
+      replaces:
+      - d4-5
+    - id: d4-migrate
+      text: '**Model version migration:** from a deprecation timeline and regression results, decide whether to pin, re-tune
+        prompts, re-baseline evaluations or defer.'
 - id: s6
   'no': '6'
-  title: Governance, Safety & Risk Management
+  title: Governance, Safety, and Risk Management
   short: Governance & Risk
   domain: 5
   groups:
-  - title: Objectives to own
+  - title: Skills to own
     items:
-    - {id: d5-1, ts: '5.1', text: Implement guardrails and safety controls.}
-    - {id: d5-2, ts: '5.2', text: Identify risks, limitations and failure modes of LLM systems.}
-    - {id: d5-3, ts: '5.3', text: Apply human-in-the-loop validation.}
-    - {id: d5-4, ts: '5.4', text: 'Ensure regulatory compliance, for example GDPR, HIPAA, FedRAMP.'}
-    - {id: d5-5, ts: '5.5', text: 'Address ethical AI: bias, fairness, transparency.'}
+    - id: d5-guardrail
+      text: '**Guardrail placement:** close a described misuse path with the right control without degrading a legitimate
+        use case.'
+      replaces:
+      - d5-1
+    - id: d5-injection
+      text: '**Prompt injection surface and controls:** stop retrieved documents, tool results, MCP responses or third-party
+        Skills from being treated as instructions.'
+    - id: d5-risk
+      text: '**Risk assessment and ranking:** rank attack surface, failure modes, token and quota exhaustion, and dependency
+        and supply-chain risk by exposure.'
+      replaces:
+      - d5-2
+    - id: d5-hitl
+      text: '**Human-in-the-loop checkpoints:** place gates before irreversible or high-stakes actions without stalling acceptable-risk
+        paths.'
+      replaces:
+      - d5-3
+    - id: d5-compliance
+      text: '**Architectural controls for compliance obligations:** choose controls (data residency and surface, retention
+        and zero data retention, PII redaction, audit logging, tenant isolation) that evidence a stated obligation.'
+      replaces:
+      - d5-4
+    - id: d5-bias
+      text: '**Bias source identification and mitigation:** tell data bias from prompt-framing and evaluation-design bias
+        when results differ across groups, and mitigate at the source.'
+      replaces:
+      - d5-5
 - id: s7
   'no': '7'
-  title: Stakeholder Communication & Lifecycle Management
+  title: Stakeholder Communication and Lifecycle Management
   short: Stakeholders
   domain: 6
   groups:
-  - title: Objectives to own
+  - title: Skills to own
     items:
-    - {id: d6-1, ts: '6.1', text: Run structured discovery and requirement gathering.}
-    - {id: d6-2, ts: '6.2', text: Communicate architectural decisions and trade-offs.}
-    - {id: d6-3, ts: '6.3', text: 'Manage stakeholder feedback and expectations, including SLAs.'}
-    - {id: d6-4, ts: '6.4', text: Document architectures and give implementation guidance.}
-    - {id: d6-5, ts: '6.5', text: 'Support lifecycle phases: discovery, design, handoff, monitoring, iteration.'}
+    - id: d6-commit
+      text: '**Unsupportable commitments in requirements and SLAs:** spot a commitment in discovery notes or a draft SLA the
+        architecture can''t meet, and resolve it.'
+      replaces:
+      - d6-1
+      - d6-3
+    - id: d6-adr
+      text: '**Architecture decision records:** revise an ADR so the trade-off and residual risk are explicit, without overstating
+        certainty about model behavior.'
+      replaces:
+      - d6-2
+      - d6-4
+    - id: d6-handoff
+      text: '**Operational handoff completeness:** find the missing assumption, dependency or runbook step that would block
+        the receiving team.'
+      replaces:
+      - d6-5
   - title: Practice
     items:
-    - {id: p6-adr, tag: added, text: Write a one-page architecture decision record for your build, including the option you rejected and why.}
+    - id: p6-adr
+      tag: added
+      text: Write a one-page architecture decision record for your build
+      including the option you rejected and why.: null
 - id: s8
   'no': '8'
-  title: Developer Productivity & Operational Enablement
+  title: Developer Productivity and Operational Enablement
   short: Developer Enablement
   domain: 7
   groups:
-  - title: Objectives to own
+  - title: Skills to own
     items:
-    - {id: d7-1, ts: '7.1', text: 'Configure Claude tools and environments for teams, for example Claude Code.'}
-    - {id: d7-2, ts: '7.2', text: Improve developer workflows with AI-assisted tooling.}
-    - {id: d7-3, ts: '7.3', text: Support debugging and operational issue resolution.}
+    - id: d7-package
+      text: '**Packaging and distributing Claude Code workflows:** roll out a proven workflow as a plugin (skills, hooks,
+        subagents, commands, MCP config) via a marketplace and managed settings, deciding which controls are enforced centrally.'
+      replaces:
+      - d7-2
+    - id: d7-config
+      text: '**Agent SDK and Claude Code configuration:** permission modes (default, acceptEdits, plan, auto, dontAsk, bypassPermissions),
+        hooks, subagent definitions, and headless or CI operation within safety guardrails.'
+      replaces:
+      - d7-1
+    - id: d7-accountable
+      text: '**Accountability for AI-generated code:** find the review control that keeps humans owning AI-generated code.'
 - id: s9
   'no': '9'
   title: End-to-end build
   short: End-to-end build
-  note: The guide asks you to build and operate at least one end-to-end Claude solution.
+  note: The v1.1 guide asks you to design and deliver at least one end-to-end Claude solution in production. These checkpoints
+    cover what it says that solution should include.
   groups:
   - items:
-    - {id: b-rag, tag: guide, text: The solution includes RAG.}
-    - {id: b-eval, tag: guide, text: It includes evaluation.}
-    - {id: b-obs, tag: guide, text: It includes observability.}
-    - {id: b-decide, tag: guide, text: 'You''ve practised the architectural decisions it involved: model selection, integration protocol, and security trade-offs.'}
-    - {id: b-docs, tag: guide, text: 'You''ve reviewed the official docs for the Claude API, models, prompt engineering, MCP and Skills.'}
+    - id: b-rag
+      tag: guide
+      text: It includes retrieval or tool integration.
+    - id: b-eval
+      tag: guide
+      text: It has an evaluation suite.
+    - id: b-obs
+      tag: guide
+      text: It includes observability.
+    - id: b-guard
+      tag: guide
+      text: It has layered guardrails.
+    - id: b-decide
+      tag: guide
+      text: You chose the model and the deployment surface, and engineered the prompts and context.
+    - id: b-docs
+      tag: guide
+      text: You've reviewed the official docs for the Claude Developer Platform, Agent Skills, Claude Code and the Agent SDK,
+        Claude Managed Agents and MCP, plus feature and data-handling differences across the Anthropic API, Bedrock, Vertex
+        AI and Foundry.
 - id: s10
   'no': '10'
   title: Readiness and logistics
@@ -208,12 +421,29 @@ sections:
   callout: There is no practice exam. The guide's three sample questions are the only official practice.
   groups:
   - items:
-    - {id: r-samples, tag: guide, text: Work the sample questions in section 8 of the guide and explain why each wrong option is wrong.}
-    - {id: r-gate, text: '**Booking gate:** every objective ticked and the end-to-end build done.'}
-    - {id: l-resched, text: Reschedule or cancel at least 48 hours ahead (the newer certification FAQ's rule). Your registration name must match your ID exactly.}
-    - {id: l-retake, text: 'Retakes cost the full fee, with waits of 14 / 30 / 90 days and at most 4 attempts in 12 months.'}
+    - id: r-samples
+      tag: guide
+      text: Work the sample questions in section 7 of the guide and explain why each wrong option is wrong.
+    - id: r-gate
+      text: '**Booking gate:** every skill ticked and the end-to-end build done.'
+    - id: l-resched
+      text: '**Reschedule or cancel an online (OnVUE) exam up to 1 hour before, or a test-center exam up to 48 hours before.**
+        Later changes forfeit the fee. Cancelling refunds what you paid at Pearsons checkout automatically, in 7 to 10 business
+        days. Your registration name must match your ID exactly.'
+    - id: l-retake
+      text: Retakes cost the full fee, with waits of 14 / 30 / 90 days and at most 4 attempts in 12 months.
 sources:
-- {title: CCAR-P certification page, url: 'https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification', note: 'format, price, domain weights'}
-- {title: CCAR-P Exam Guide v1.0 (PDF), url: 'https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf'}
-- {title: CCAR-P Prep Course, url: 'https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional'}
-- {title: Certification FAQ, url: 'https://anthropic-partners.skilljar.com/page/faq-certifications'}
+- title: CCAR-P certification page
+  url: https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification
+  note: format, price, domain weights
+- title: CCAR-P Exam Guide v1.1 (PDF)
+  url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf
+  note: effective December 7, 2026
+- title: CCAR-P Prep Course
+  url: https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional
+- title: Certification FAQ
+  url: https://anthropic-partners.skilljar.com/page/faq-certifications
+update:
+  date: '2026-12-06'
+  note: 'Updated to exam guide v1.1, effective December 7, 2026: 70 items, new domain weights, and 39 named skills replace
+    the 38 numbered objectives.'

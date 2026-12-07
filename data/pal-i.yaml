@@ -5,6 +5,8 @@ code: PAL-I
 name: Professional Agile Leadership I
 issuer: Scrum.org
 category: project-management
+level: Level I
+badge: 'PAL I'
 kind: exam
 confidence: field-validated
 blueprint:

@@ -4,6 +4,8 @@ code: CCNA
 name: Cisco Certified Network Associate (200-301 v2.0)
 issuer: Cisco
 category: cybersecurity
+level: Associate
+badge: 'CCNA'
 kind: exam
 confidence: source-traced
 blueprint:

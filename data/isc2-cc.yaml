@@ -4,23 +4,25 @@ code: CC
 name: ISC2 Certified in Cybersecurity
 issuer: ISC2
 category: cybersecurity
+level: Entry level
+badge: 'CC'
 kind: exam
 confidence: source-traced
 blueprint:
   title: CC Certification Exam Outline
   version: effective Sept 1, 2026
   published: ISC2
-last_checked: '2026-10-09'
+last_checked: '2026-12-06'
 summary: >-
   Study plan for ISC2's entry-level cybersecurity exam, using the outline that took effect September 1, 2026: all
-  19 objectives across five weighted domains, AI security across every domain, and the testing windows.
+  19 objectives across five weighted domains, AI security across every domain, and how to book the exam.
 snapshot:
   title: Exam snapshot
   items:
   - '**100–125 items in 2 hours**, computerized adaptive testing (CAT)'
   - Multiple choice and advanced item types; **700 of 1,000 to pass**
   - $199 USD exam; in person at a Pearson VUE test center only
-  - '**Testing windows only:** Jan 4–Feb 2, Apr 1–30, Jul 11–Aug 9, Oct 8–Nov 6'
+  - English, Chinese, Japanese, German and Spanish. Chinese-language exams run only in set windows (Jan 4–Feb 2, Apr 1–30, Jul 11–Aug 9, Oct 8–Nov 6)
   - No experience required
   - New outline effective **September 1, 2026**, with AI security woven into all five domains
 lens:
@@ -49,7 +51,7 @@ sections:
   - items:
     - {id: e-outline, text: 'Read the [CC exam outline](https://www.isc2.org/certifications/cc/cc-certification-exam-outline), including the section on how AI security is built into each domain.'}
     - {id: e-version, text: 'Check that your prep material covers the **September 2026** outline. The domain names changed, so older material uses a different structure.'}
-    - {id: e-window, text: 'Pick a testing window and confirm there''s a [Pearson test center](https://www.isc2.org/certifications/cc) near you. The exam isn''t offered online.'}
+    - {id: e-window, text: 'Confirm there''s a [Pearson test center](https://www.isc2.org/certifications/cc) near you and book a date. The exam isn''t offered online. If you''re testing in Chinese, pick one of the set windows above.'}
 - id: s1
   'no': '1'
   title: Security Principles
@@ -125,6 +127,6 @@ sections:
     - {id: l-member, text: 'After you pass, complete ISC2''s membership steps to be awarded the certification, and keep it current with continuing education credits.'}
 sources:
 - {title: CC certification page, url: 'https://www.isc2.org/certifications/cc', note: exam price and delivery}
-- {title: CC exam outline, url: 'https://www.isc2.org/certifications/cc/cc-certification-exam-outline', note: 'effective Sept 1, 2026; weights, format, testing windows'}
+- {title: CC exam outline, url: 'https://www.isc2.org/certifications/cc/cc-certification-exam-outline', note: 'effective Sept 1, 2026; weights, format, languages'}
 - {title: CC exam outline (PDF), url: 'https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2026/EXAMS-CC_Exam_Outline-English-Revised-01-2026-Final.pdf'}
 - {title: ISC2 Code of Ethics, url: 'https://www.isc2.org/ethics'}

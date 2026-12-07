@@ -4,13 +4,15 @@ code: GAIL
 name: Google Cloud Certified Generative AI Leader
 issuer: Google Cloud
 category: ai
+level: Leader
+badge: 'GenAI'
 kind: exam
 confidence: source-traced
 blueprint:
   title: Generative AI Leader Certification exam guide
   version: as of Oct 2026
   published: Google Cloud
-last_checked: '2026-10-09'
+last_checked: '2026-12-06'
 summary: >-
   Study plan for Google's business-level gen AI certification: all 15 objectives across four weighted sections,
   Google's learning path and study guide, and the exam and renewal rules. No technical background needed.
@@ -21,7 +23,7 @@ snapshot:
   - $99 USD (plus tax), online or at a test center
   - No prerequisites, and no hands-on technical experience needed
   - English, Japanese, Spanish, Portuguese
-  - Valid **3 years**, with a renewal exam
+  - Valid **3 years**; renew with the renewal exam or designated Google Skills courses and badges
   - Google renamed some products recently, so learn the names **as the exam guide uses them**
 lens:
   title: The lens for every question
@@ -47,7 +49,7 @@ sections:
   groups:
   - items:
     - {id: e-guide, text: 'Read the [Generative AI Leader exam guide (PDF)](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf). It lists everything on both the standard and renewal exams.'}
-    - {id: e-path, text: 'Follow the [Generative AI Leader learning path](https://www.cloudskillsboost.google/paths/1951) on Google Cloud Skills Boost.'}
+    - {id: e-path, text: 'Follow the [Generative AI Leader learning path](https://www.skills.google/paths/1951) on Google Skills (formerly Google Cloud Skills Boost).'}
     - {id: e-study, text: 'Read the [Generative AI Leader Study Guide (PDF)](https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf).'}
 - id: s1
   'no': '1'
@@ -109,9 +111,9 @@ sections:
     - {id: r-samples, text: 'Try Google''s official [sample questions](https://forms.gle/soztS7Q74AXBncATA). Google notes they don''t reflect the range or difficulty of the real exam.'}
     - {id: r-names, text: Re-read the product names in the exam guide. Recent rebranding means older courses and videos may use outdated names.}
     - {id: r-gate, text: '**Booking gate:** every objective ticked, and you can explain each Google offering''s purpose in one sentence.'}
-    - {id: l-renew, text: The certification is valid 3 years. Renew within the eligibility window using the renewal exam.}
+    - {id: l-renew, text: 'The certification is valid 3 years. Renew in its last year, either with the renewal exam or by completing the designated courses or skill badges in the renewal learning path on Google Skills.'}
 sources:
 - {title: Generative AI Leader certification page, url: 'https://cloud.google.com/learn/certification/generative-ai-leader', note: 'format, price, validity'}
 - {title: Generative AI Leader exam guide (PDF), url: 'https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf'}
 - {title: Generative AI Leader Study Guide (PDF), url: 'https://services.google.com/fh/files/misc/generative_ai_leader_study_guide_english.pdf'}
-- {title: Generative AI Leader learning path, url: 'https://www.cloudskillsboost.google/paths/1951'}
+- {title: Generative AI Leader learning path, url: 'https://www.skills.google/paths/1951'}

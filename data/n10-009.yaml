@@ -4,6 +4,8 @@ code: N10-009
 name: CompTIA Network+
 issuer: CompTIA
 category: cybersecurity
+level: Core
+badge: 'N+'
 kind: exam
 confidence: source-traced
 blueprint:

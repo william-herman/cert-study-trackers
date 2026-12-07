@@ -5,6 +5,8 @@ code: CSM
 name: Certified ScrumMaster
 issuer: Scrum Alliance
 category: project-management
+level: Foundational
+badge: 'CSM'
 kind: exam
 confidence: field-validated
 blueprint:

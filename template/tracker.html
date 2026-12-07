@@ -9,55 +9,65 @@
 <meta property="og:description" content="{{DESCRIPTION}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
 {{HEAD}}
 <style>
 {{CSS}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#sections">Skip to checklist</a>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">All trackers</a><span aria-hidden="true">›</span><span id="crumbCur" aria-current="page"></span></nav>
-      <span class="code" id="hdrCode"></span>
-      <h1 id="hdrTitle"></h1>
-    </div>
-    <div class="overall" aria-label="Overall progress">
-      <div class="bar"><i id="ovBar"></i></div>
-      <span class="num" id="ovNum">0 / 0</span>
-    </div>
-    <span class="save" id="save" aria-live="polite">Saved on this device</span>
+<a class="skip-link" href="#checklist">Skip to checklist</a>
+<header class="topbar" id="topbar">
+  <div class="page">
+    <a class="logo" href="../"><img src="{{ICON}}" alt="" width="28" height="28">Cert Study Trackers</a>
+    <span class="top-prog" aria-hidden="true"><span id="topCode"></span><span id="topNum"></span><span class="track"><i id="topBar"></i></span></span>
     {{TOGGLE}}
   </div>
 </header>
 
-<main class="wrap" id="main">
-  <div class="meta" id="meta"></div>
-  <div id="stale"></div>
-  <div class="meters" id="meters"></div>
+<main class="doc" id="main">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">All trackers</a> / <span id="crumbCur" aria-current="page"></span></nav>
+  <div class="issuer-strip" id="strip" aria-hidden="true"></div>
+  <span class="kicker" id="kicker"></span>
+  <h1 id="title"></h1>
+  <p class="facts" id="facts"></p>
 
-  <div class="bench">
-    <aside class="index">
-      <nav id="nav" aria-label="Sections"></nav>
-      <div class="filters">
-        <span class="lbl" id="showLbl">Show</span>
-        <div class="seg" role="group" aria-labelledby="showLbl">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="open" aria-pressed="false">To do</button>
-          <button type="button" data-f="done" aria-pressed="false">Done</button>
-        </div>
-        <div id="resetBox"><button type="button" class="reset" id="resetBtn">Reset progress</button></div>
+  <div class="stack">
+    <div id="notices"></div>
+    <section class="panel" aria-labelledby="progH">
+      <div class="hero">
+        <span class="ring" id="ring" role="img"></span>
+        <div><h2 id="progH"></h2><p id="progSub"></p><span class="streak" id="streak" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7Z"/></svg><span></span></span></div>
       </div>
-    </aside>
+      <div class="next" id="next"></div>
+    </section>
+    <section class="panel" id="domPanel" aria-labelledby="domH" hidden>
+      <h2 class="sr-only" id="domH">Progress by domain</h2>
+      <ul class="doms" id="doms"></ul>
+    </section>
+    <section class="panel" id="introPanel" aria-label="About this exam"><div id="intro"></div></section>
+    <p class="trust" id="trust"></p>
+  </div>
 
-    <div class="content" id="content">
-      <div id="intro"></div>
-      <div id="sections"></div>
-      <footer id="foot"></footer>
+  <div class="listbar" id="checklist">
+    <h2>Checklist</h2>
+    <div class="listtools">
+      <div class="seg" role="group" aria-label="Show items">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="open" aria-pressed="false">To do</button>
+        <button type="button" data-f="done" aria-pressed="false">Done</button>
+      </div>
+      <button type="button" class="btn quiet" id="expandAll">Expand all</button>
     </div>
   </div>
+  <div id="sections"></div>
+  <div id="archive"></div>
+
+  <div class="listbar">
+    <span class="save-state" id="save" aria-live="polite">Saved on this device</span>
+    <div id="resetBox"><button type="button" class="btn quiet" id="resetBtn">Reset progress</button></div>
+  </div>
+  <footer class="site-foot" id="foot"></footer>
 </main>
 
 <script>
@@ -69,22 +79,27 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 function md(s){
   const codes = [];
   let out = esc(s).replace(/`([^`]+)`/g, (_,c)=>{ codes.push(c); return "\u0000"+(codes.length-1)+"\u0000"; });
-  out = out.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_,t,u)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>');
+  out = out.replace(/\[([^\]]+)\]\(((?:https?:|\.\.\/)[^)\s]+)\)/g, (_,t,u)=>'<a href="'+u+'"'+(u.startsWith("http")?' target="_blank" rel="noopener"':'')+'>'+t+'</a>');
   out = out.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
   out = out.replace(/\*([^*]+)\*/g,"<em>$1</em>");
   return out.replace(/\u0000(\d+)\u0000/g, (_,i)=>"<code>"+codes[+i]+"</code>");
 }
-const TAG_STYLE = {added:"added", optional:"opt"};
-(CERT.tag_legend||[]).forEach(l => { const st = {added:"added", optional:"opt", ex:"ex"}[l.style]; if (st && !String(l.tag).includes("–")) TAG_STYLE[l.tag] = st; });
-const tagHtml = t => !t ? "" : '<span class="tag '+(TAG_STYLE[t]||"ex")+'">'+esc(t)+'</span>';
-const fmtDate = iso => { try { return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"}); } catch(e){ return ""; } };
-const fmtLong = ymd => { try { const [y,m,d]=ymd.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); } catch(e){ return ymd; } };
-
+const plain = s => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[*`]/g,"");
+const ICON = {
+  chev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
+  info: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+};
+const fmtDay = iso => { try { return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"}); } catch(e){ return ""; } };
+const fmtLong = ymd => { try { const [y,m,d]=String(ymd).split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); } catch(e){ return ymd; } };
+const ago = iso => { const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : d < 30 ? d+" days ago" : "on "+fmtDay(iso); };
 const TIERS = {
   "field-validated": ["Field-validated", "The author has passed this certification and checked the list against that experience."],
   "source-traced":   ["Source-traced", "Built from the official sources listed below. The author has not taken this exam yet, so treat it as a structured reading of the blueprint, not a tested plan."],
   "peer-reviewed":   ["Peer-reviewed", "Built from official sources and reviewed by someone who holds the certification."]
 };
+const TAGS = {}; (CERT.tag_legend||[]).forEach(l => TAGS[l.tag] = l);
+const tagHtml = t => !t ? "" : '<span class="tg'+((TAGS[t]&&TAGS[t].style==="added")||t==="added"?' added':'')+'">('+esc(t)+')</span> ';
 
 const SECS = CERT.sections || [];
 const OBJ = CERT.objectives && CERT.objectives.items ? CERT.objectives : null;
@@ -93,15 +108,16 @@ const VER = v => /^\d+(\.\d+)+$/.test(String(v)) ? "v"+v : String(v);
 const DLABEL = CERT.domain_label || "Domain";
 const WDEC = DOMAINS.some(d => d.weight != null && d.weight % 1 !== 0);
 const WFMT = w => WDEC ? Number(w).toFixed(1) : String(w);
-const DNAME = d => d.label || (DLABEL+" "+d.id);
-const DABBR = DLABEL.split(/\s+/).map(w=>w[0]).join("").toUpperCase();
 const KEY = "cst:"+CERT.slug;
+const REPL = CERT._replaces || {};
+const ARCH = CERT._archive || [];
 
 // Every checkable id and which domain it counts toward
 const ALL = [];
-SECS.forEach(sec => sec.groups.forEach(g => g.items.forEach(it => ALL.push({id:it.id, domain:sec.domain||null, optional:it.tag==="optional"}))));
-if (OBJ) OBJ.items.forEach(o => ALL.push({id:"ts-"+o.id, domain:(o.domain!=null?o.domain:(Number(String(o.id).split(".")[0])||null)), optional:false}));
+SECS.forEach(sec => sec.groups.forEach(g => g.items.forEach(it => ALL.push({id:it.id, text:it.text, sec:sec.id, domain:sec.domain||null, optional:it.tag==="optional"}))));
+if (OBJ) OBJ.items.forEach(o => ALL.push({id:"ts-"+o.id, text:o.name, sec:"cov", domain:(o.domain!=null?o.domain:(Number(String(o.id).split(".")[0])||null)), optional:false}));
 const required = ALL.filter(x=>!x.optional);
+const CUR = new Set(ALL.map(x=>x.id));
 
 // ---------- State ----------
 let done = {}, filter = "all";
@@ -110,144 +126,223 @@ try { filter = localStorage.getItem(KEY+":filter") || "all"; } catch(e){}
 function save(){
   const el = document.getElementById("save");
   try { localStorage.setItem(KEY+":done", JSON.stringify(done)); el.textContent = "Saved on this device"; el.dataset.state = "ok"; }
-  catch(e){ el.textContent = "Not saved: browser storage is off"; el.dataset.state = "local"; }
+  catch(e){ el.textContent = "Not saved: browser storage is off in this browser"; el.dataset.state = "local"; }
 }
+
+// ---------- Carry ticks across tracker updates ----------
+// A new item that `replaces` old ones is ticked when every item it replaces was ticked. Old ticks are never deleted,
+// so anything that didn't carry over still shows in the Archived section.
+let carried = 0;
+Object.keys(REPL).forEach(n => {
+  const olds = REPL[n];
+  if (!done[n] && olds.length && olds.every(o => done[o])) { done[n] = olds.map(o => done[o]).sort().pop(); carried++; }
+});
+if (carried) save();
+const archivedTicked = () => ARCH.filter(a => done[a.id] && !(a.into && done[a.into]));
+const VERSION = String(CERT.blueprint.version)+"|"+CERT.last_checked;
 
 // ---------- Static parts ----------
 function renderStatic(){
-  document.getElementById("hdrCode").textContent = CERT.issuer;
-  document.body.dataset.cat = CERT.category || "";
-  document.getElementById("hdrTitle").textContent = CERT.code+" Study Tracker";
-  document.getElementById("crumbCur").textContent = CERT.code;
-
   const t = TIERS[CERT.confidence] || [CERT.confidence, ""];
-  document.getElementById("meta").innerHTML =
-    '<span class="tier '+esc(CERT.confidence)+'">'+esc(t[0])+'</span>'+
-    '<span>'+esc(CERT.name)+'</span><span class="sep">|</span>'+
-    '<span>Traces to '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+'</span><span class="sep">|</span>'+
-    '<span>Last checked '+esc(fmtLong(CERT.last_checked))+'</span>';
+  document.title = CERT.code+" Study Tracker";
+  document.getElementById("crumbCur").textContent = CERT.code;
+  document.getElementById("topCode").textContent = CERT.code;
+  const th = CERT._theme || {};
+  document.getElementById("strip").style.setProperty("--ink", th.ink || "var(--primary)");
+  document.getElementById("kicker").innerHTML = '<span class="dot '+esc(CERT.category)+'"></span>'+esc(CERT._category_label||"")+', '+esc(CERT.issuer)+(CERT.level?', '+esc(CERT.level):'');
+  document.getElementById("title").textContent = CERT.name;
+  document.getElementById("facts").innerHTML =
+    '<span>'+esc(CERT.code)+'</span><span>Traces to '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+'</span>'+
+    '<span>Checked '+esc(fmtLong(CERT.last_checked))+'</span><span>'+esc(t[0])+'</span>';
+  document.getElementById("trust").innerHTML = '<strong>'+esc(t[0])+':</strong> '+esc(t[1])+' Hold this certification? <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a>.';
 
-  const age = (Date.now() - new Date(CERT.last_checked+"T00:00:00").getTime()) / 864e5;
-  if (age > 180) document.getElementById("stale").innerHTML = '<div class="stale">This list was last checked against the official sources more than six months ago. Confirm the current version of the '+esc(CERT.blueprint.title)+' before relying on it, and <a href="'+issueUrl()+'" target="_blank" rel="noopener">report anything that changed</a>.</div>';
-
-  let intro = "";
   const parts = [];
-  if (CERT.snapshot) parts.push('<div><h2>'+esc(CERT.snapshot.title||"Snapshot")+'</h2><ul>'+CERT.snapshot.items.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>');
-  if (CERT.lens) parts.push('<div class="lens"><h2>'+esc(CERT.lens.title)+'</h2>'+(CERT.lens.intro?'<p>'+md(CERT.lens.intro)+'</p>':'')+(Array.isArray(CERT.lens.body)?'<ul>'+CERT.lens.body.map(x=>'<li>'+md(x)+'</li>').join('')+'</ul>':(CERT.lens.body?'<p>'+md(CERT.lens.body)+'</p>':''))+(CERT.lens.prompts||[]).map(q=>'<q>'+esc(q)+'</q>').join("")+'</div>');
-  if (parts.length) intro = '<div class="intro'+(parts.length===1?' single':'')+'">'+parts.join("")+'</div>';
-  intro += '<p class="tier-note"><strong>'+esc(t[0])+':</strong> '+esc(t[1])+'</p>';
-  intro += '<p class="review-cta">Hold this certification? <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a></p>';
-  document.getElementById("intro").innerHTML = intro;
+  if (CERT.snapshot) parts.push('<div><h3>'+esc(CERT.snapshot.title||"Snapshot")+'</h3><ul>'+CERT.snapshot.items.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>');
+  if (CERT.lens) parts.push('<div class="lens"><h3>'+esc(CERT.lens.title)+'</h3>'+(CERT.lens.intro?'<p>'+md(CERT.lens.intro)+'</p>':'')+(Array.isArray(CERT.lens.body)?'<ul>'+CERT.lens.body.map(x=>'<li>'+md(x)+'</li>').join('')+'</ul>':(CERT.lens.body?'<p>'+md(CERT.lens.body)+'</p>':''))+(CERT.lens.prompts||[]).map(q=>'<q>'+esc(q)+'</q>').join("")+'</div>');
+  if (parts.length) document.getElementById("intro").innerHTML = '<div class="intro'+(parts.length===1?' single':'')+'">'+parts.join("")+'</div>';
+  else document.getElementById("introPanel").hidden = true;
 
-  const legend = (CERT.tag_legend||[]).map(l=>'<span class="tag '+(TAG_STYLE[l.style]||"ex")+'">'+esc(l.tag)+'</span> '+esc(l.meaning)).join(" · ");
-  document.getElementById("foot").innerHTML = '<div class="site-foot">'+
-    '<p>Built from the official '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+(CERT.blueprint.published?' ('+esc(CERT.blueprint.published)+')':'')+' and the sources in section B, checked '+esc(fmtLong(CERT.last_checked))+'.'+(legend?' Tags: '+legend+'.':'')+'</p>'+
-    '<p>Not affiliated with or endorsed by '+esc(CERT.issuer)+'. Contains no exam questions or exam content. Where this page and the official guide disagree, the guide wins. <a href="'+issueUrl()+'" target="_blank" rel="noopener">Report outdated content</a> · <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a> · <a href="../">All trackers</a> · <a href="'+REPO+'" target="_blank" rel="noopener">Source on GitHub</a></p>'+
-    '<p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Your ticks are stored only in this browser.</p></div>';
+  // Notices: tracker updated since this visitor's last visit, and stale content.
+  let notes = "";
+  let seen = null; try { seen = localStorage.getItem(KEY+":seen"); } catch(e){}
+  const hasTicks = Object.keys(done).length > 0;
+  if (CERT.update && hasTicks && seen !== VERSION) {
+    const moved = archivedTicked().length;
+    notes += '<div class="notice" id="updNote">'+ICON.info+'<div><p><strong>This tracker was updated on '+esc(fmtLong(CERT.update.date))+'.</strong> '+esc(CERT.update.note)+' '+
+      'Your ticks were kept'+(carried?': '+carried+' carried over to the new items':'')+(moved?(carried?', and ':': ')+moved+' moved to Archived at the bottom of the page':'')+'.</p>'+
+      '<button type="button" class="btn" id="updOk">Got it</button></div></div>';
+  } else { try { localStorage.setItem(KEY+":seen", VERSION); } catch(e){} }
+  const age = (Date.now() - new Date(CERT.last_checked+"T00:00:00").getTime()) / 864e5;
+  if (age > 180) notes += '<div class="notice stale">'+ICON.info+'<div><p>This list was last checked against the official sources more than six months ago. Confirm the current version of the '+esc(CERT.blueprint.title)+' before relying on it, and <a href="'+issueUrl()+'" target="_blank" rel="noopener">report anything that changed</a>.</p></div></div>';
+  document.getElementById("notices").innerHTML = notes;
+  const ok = document.getElementById("updOk");
+  if (ok) ok.addEventListener("click", () => { try { localStorage.setItem(KEY+":seen", VERSION); } catch(e){} document.getElementById("updNote").remove(); });
+
+  document.getElementById("foot").innerHTML =
+    '<p>Built from the official '+esc(CERT.blueprint.title)+' '+esc(VER(CERT.blueprint.version))+(CERT.blueprint.published?' ('+esc(CERT.blueprint.published)+')':'')+' and the sources listed above, checked '+esc(fmtLong(CERT.last_checked))+'.</p>'+
+    '<p>Not affiliated with or endorsed by '+esc(CERT.issuer)+'. Contains no exam questions or exam content. Where this page and the official guide disagree, the guide wins. <a href="'+issueUrl()+'" target="_blank" rel="noopener">Report outdated content</a>. <a href="'+reviewUrl()+'" target="_blank" rel="noopener">Peer-review this tracker</a>. <a href="'+REPO+'" target="_blank" rel="noopener">Source on GitHub</a>.</p>'+
+    '<p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Your ticks are stored only in this browser.</p>';
 }
 function reviewUrl(){ return REPO+"/issues/new?template=peer-review.yml&title="+encodeURIComponent("["+CERT.code+"] Peer review"); }
 function issueUrl(){ return REPO+"/issues/new?template=outdated-content.md&title="+encodeURIComponent("["+CERT.code+"] Outdated: "); }
 
-// ---------- Dynamic parts ----------
-function itemHtml(it){
-  const d = done[it.id];
-  const sub = it.sub ? '<ul class="sub">'+it.sub.map(x=>"<li>"+md(x)+"</li>").join("")+"</ul>" : "";
-  const ts = it.ts ? '<span class="tag ts">'+esc(it.ts)+'</span>' : "";
-  return '<li class="item'+(d?' done':'')+'" data-id="'+esc(it.id)+'"><input type="checkbox" id="cb-'+esc(it.id)+'"'+(d?' checked':'')+'>'+
-    '<label for="cb-'+esc(it.id)+'"><span class="t">'+ts+tagHtml(it.tag)+md(it.text)+'</span>'+sub+
-    (d?'<span class="when">Done '+fmtDate(d)+'</span>':'')+'</label></li>';
-}
+// ---------- Checklist ----------
 const visible = id => filter==="all" || (filter==="done" ? !!done[id] : !done[id]);
 const domainOf = id => DOMAINS.find(d=>d.id===id);
-const secIds = sec => sec.groups.flatMap(g=>g.items.map(i=>i.id));
+const secReq = sec => sec.groups.flatMap(g=>g.items.filter(i=>i.tag!=="optional").map(i=>i.id));
+const openState = {};
+let justFinished = null;
+
+function itemHtml(id, textHtml, extra){
+  const d = done[id];
+  return '<li class="item'+(d?' done':'')+'" data-id="'+esc(id)+'"><label><input type="checkbox" id="cb-'+esc(id)+'"'+(d?' checked':'')+'>'+
+    '<span><span class="t">'+textHtml+'</span>'+(extra||"")+(d?'<span class="when">Done '+fmtDay(d)+'</span>':'')+'</span></label></li>';
+}
+function summary(id, title, sub, n, total){
+  const full = total && n===total;
+  return '<summary><span class="tw">'+ICON.chev+'</span><span><h2>'+esc(title)+'</h2>'+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</span>'+
+    '<span class="c">'+(total==null?'':full?'<span class="ok">'+ICON.check+'Complete</span>':n+' of '+total+'<span class="track"><i style="--f:'+(total?n/total:0)+'"></i></span>')+'</span></summary>';
+}
+// By default only the section holding the next unticked item is open; finished sections stay folded.
+function isOpen(id, full){
+  if (id in openState) return openState[id];
+  const nx = required.find(x=>!done[x.id]);
+  return !full && !!nx && nx.sec === id;
+}
 
 function renderSections(){
   let h = "";
   SECS.forEach(sec => {
-    const ids = secIds(sec), n = ids.filter(i=>done[i]).length, dom = sec.domain ? domainOf(sec.domain) : null;
-    h += '<section class="sec" id="'+esc(sec.id)+'"><div class="sec-head"><span class="no">'+esc(sec.no)+'</span><h2>'+esc(sec.title)+'</h2>'+
-      (dom?'<span class="wt">'+esc(DNAME(dom))+(dom.weight!=null?' · '+WFMT(dom.weight)+'%':'')+'</span>':'')+'<span class="cnt">'+n+' / '+ids.length+'</span></div>';
+    const req = secReq(sec), n = req.filter(i=>done[i]).length, full = req.length>0 && n===req.length, dom = sec.domain ? domainOf(sec.domain) : null;
+    const sub = dom ? (dom.label || DLABEL+" "+dom.id)+(dom.weight!=null?', '+WFMT(dom.weight)+'% of the exam':'') : "";
+    h += '<details class="sec" id="'+esc(sec.id)+'"'+(isOpen(sec.id, full)?' open':'')+'>'+summary(sec.id, sec.title, sub, n, req.length)+'<div class="sec-body">';
+    if (justFinished===sec.id) h += '<p class="done-msg" role="status">'+ICON.check+'Section complete. Nice work.</p>';
     if (sec.note) h += '<p class="sec-note">'+md(sec.note)+'</p>';
     if (sec.callout) h += '<div class="callout">'+md(sec.callout)+'</div>';
     sec.groups.forEach(g => {
       const vis = g.items.filter(i=>visible(i.id));
       h += '<div class="group">'+(g.title?'<h3>'+esc(g.title)+'</h3>':'')+'<ul class="items">'+
-        (vis.length ? vis.map(itemHtml).join("") : '<li class="hidden-note">'+(filter==="done"?"Nothing ticked here yet.":"All done in this group.")+'</li>')+'</ul></div>';
+        (vis.length ? vis.map(it => itemHtml(it.id, (it.ts?'<span class="ts">'+esc(it.ts)+'</span>':'')+tagHtml(it.tag)+md(it.text),
+          it.sub ? '<ul class="subl">'+it.sub.map(x=>"<li>"+md(x)+"</li>").join("")+"</ul>" : "")).join("")
+          : '<li class="hidden-note">'+(filter==="done"?"Nothing ticked here yet.":"Everything in this group is done.")+'</li>')+'</ul></div>';
     });
-    if (sec.skip) h += '<div class="skip"><h3>Skip or skim</h3><ul>'+sec.skip.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>';
+    if (sec.skip) h += '<div class="group skip"><h3>Skip or skim</h3><ul>'+sec.skip.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>';
     if (sec.out_of_scope) h += '<div class="group"><h3>Out of scope: don\'t study these</h3><ul class="oos">'+sec.out_of_scope.map(x=>"<li>"+md(x)+"</li>").join("")+'</ul></div>';
-    h += '</section>';
+    h += '</div></details>';
   });
-
   if (OBJ){
-    const cn = OBJ.items.filter(o=>done["ts-"+o.id]).length;
-    h += '<section class="sec" id="cov"><div class="sec-head"><span class="no">A</span><h2>'+esc(OBJ.title||"Objective coverage")+'</h2><span class="cnt">'+cn+' / '+OBJ.items.length+'</span></div>'+
-      (OBJ.note?'<p class="sec-note">'+md(OBJ.note)+'</p>':'')+'<ul class="items cov" style="border:0;background:none">';
-    OBJ.items.forEach(o => {
-      const id = "ts-"+o.id; if (!visible(id)) return; const d = done[id];
-      h += '<li class="item'+(d?' done':'')+'" data-id="'+esc(id)+'"><input type="checkbox" id="cb-'+esc(id)+'"'+(d?' checked':'')+'><label for="cb-'+esc(id)+'"><span class="t"><span class="tag ts">'+esc(o.id)+'</span>'+md(o.name)+'</span>'+(o.where?'<span class="where">'+esc(o.where)+'</span>':'')+'</label></li>';
-    });
-    h += '</ul></section>';
+    const cn = OBJ.items.filter(o=>done["ts-"+o.id]).length, full = cn===OBJ.items.length;
+    h += '<details class="sec" id="cov"'+(isOpen("cov", full)?' open':'')+'>'+summary("cov", OBJ.title||"Objective coverage", "", cn, OBJ.items.length)+'<div class="sec-body">'+
+      (OBJ.note?'<p class="sec-note">'+md(OBJ.note)+'</p>':'')+'<ul class="items">';
+    OBJ.items.forEach(o => { const id = "ts-"+o.id; if (visible(id)) h += itemHtml(id, '<span class="ts">'+esc(o.id)+'</span>'+md(o.name), o.where?'<span class="where">'+esc(o.where)+'</span>':''); });
+    h += '</ul></div></details>';
   }
-
-  h += '<section class="sec" id="res"><div class="sec-head"><span class="no">B</span><h2>Official sources</h2></div><ul class="res">'+
-    (CERT.sources||[]).map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>'+(r.note?' · <span style="color:var(--muted)">'+esc(r.note)+'</span>':'')+'</li>').join("")+'</ul></section>';
+  h += '<details class="sec" id="res"'+(isOpen("res", true)?' open':'')+'>'+summary("res", "Official sources", "", 0, null)+'<div class="sec-body"><ul class="res">'+
+    (CERT.sources||[]).map(r=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.title)+'</a>'+(r.note?' <span class="n">('+esc(r.note)+')</span>':'')+'</li>').join("")+'</ul></div></details>';
   document.getElementById("sections").innerHTML = h;
+  justFinished = null;
+
+  const arch = archivedTicked();
+  document.getElementById("archive").innerHTML = !arch.length ? "" :
+    '<details class="sec archive" id="arch"'+(isOpen("arch", true)?' open':'')+'>'+summary("arch", "Archived", arch.length+(arch.length===1?' item you ticked is':' items you ticked are')+' no longer in the current guide', 0, null)+
+    '<div class="sec-body"><p class="sec-note">Kept so you don\'t lose your record. These don\'t count toward your progress.</p><ul class="items">'+
+    arch.map(a => { const into = a.into ? ALL.find(x=>x.id===a.into) : null;
+      const why = into ? 'Now part of "'+esc(plain(into.text).slice(0,90))+'". Tick that item once you\'ve covered the rest of it.' : (a.reason ? esc(a.reason) : 'Removed in the '+esc(VER(CERT.blueprint.version))+' update.');
+      return itemHtml(a.id, md(a.text), '<span class="why">'+why+'</span>'); }).join("")+'</ul></div></details>';
 }
 
-function renderMeters(){
-  let h = "";
-  DOMAINS.forEach((d,i) => {
-    const ids = required.filter(x=>x.domain===d.id), n = ids.filter(x=>done[x.id]).length, pct = ids.length ? Math.round(n/ids.length*100) : 0;
-    const sec = SECS.find(s=>s.domain===d.id);
-    h += '<button type="button" class="meter'+(i===0&&DOMAINS.length%2?' d1':'')+'" data-go="'+(sec?esc(sec.id):"")+'"><span class="w'+(d.weight!=null?'':' lbl')+'">'+(d.weight!=null?WFMT(d.weight)+'%<small>'+esc(DABBR)+d.id+'</small>':esc(DNAME(d)))+'</span><span class="n">'+esc(d.short||d.name)+'</span>'+
-      '<span class="bar"><i style="width:'+pct+'%"></i></span><span class="c">'+n+' / '+ids.length+' · '+pct+'%</span></button>';
-  });
-  const m = document.getElementById("meters");
-  m.innerHTML = h;
-  if (DOMAINS.length) m.style.setProperty("--cols", DOMAINS.length > 5 ? Math.ceil(DOMAINS.length / 2) : DOMAINS.length);
+function renderProgress(){
+  const n = required.filter(x=>done[x.id]).length, total = required.length, pct = total ? Math.round(n/total*100) : 0;
+  const ring = document.getElementById("ring");
+  ring.style.setProperty("--p", pct); ring.classList.toggle("full", n===total && total>0);
+  ring.innerHTML = n===total && total ? ICON.check : pct+"%"; ring.setAttribute("aria-label", pct+"% done");
+  document.getElementById("progH").textContent = n===total && total ? "All "+total+" done. Ready to book?" : n ? n+" of "+total+" done" : "0 of "+total+" done";
+  const stamps = required.map(x=>done[x.id]).filter(Boolean).sort();
+  document.getElementById("progSub").textContent = n===total && total ? "Every item is ticked. Check the logistics section, then schedule your exam." :
+    n ? (total-n)+" to go. Last ticked "+ago(stamps[stamps.length-1])+"." : "Tick items as you study. Start with the first section below.";
+  document.getElementById("topNum").textContent = n+" of "+total;
+  document.getElementById("topBar").style.setProperty("--f", total ? n/total : 0);
 
-  const n = required.filter(x=>done[x.id]).length;
-  document.getElementById("ovBar").style.width = (required.length ? n/required.length*100 : 0)+"%";
-  document.getElementById("ovNum").textContent = n+" / "+required.length+" done";
+  // Streak across this tracker's ticks
+  const days = new Set(Object.values(done).map(d => new Date(d).toDateString()));
+  let s = 0; const dt = new Date(); if (!days.has(dt.toDateString())) dt.setDate(dt.getDate()-1);
+  while (days.has(dt.toDateString())) { s++; dt.setDate(dt.getDate()-1); }
+  const st = document.getElementById("streak"); st.hidden = s < 2; st.querySelector("span").textContent = s+"-day streak";
 
-  const nav = SECS.map(s=>{ const ids = secIds(s); return [s.id, s.no+" "+(s.short||s.title), ids.filter(i=>done[i]).length, ids.length]; });
-  if (OBJ) nav.push(["cov","A "+(OBJ.short||"Coverage"), OBJ.items.filter(o=>done["ts-"+o.id]).length, OBJ.items.length]);
-  nav.push(["res","B Sources", null, null]);
-  document.getElementById("nav").innerHTML = nav.map(([id,t,a,b])=>'<a href="#'+esc(id)+'" class="'+(b&&a===b?'full':'')+'"><span>'+esc(t)+'</span>'+(b?'<span class="k">'+a+'/'+b+'</span>':'')+'</a>').join("");
+  const next = required.find(x=>!done[x.id]);
+  document.getElementById("next").innerHTML = next ? '<div><span class="lbl">Up next</span><b>'+esc(plain(next.text).slice(0,110))+'</b></div><button type="button" class="btn primary" id="goNext" data-id="'+esc(next.id)+'">Go to item</button>' : "";
+  document.getElementById("next").hidden = !next;
+
+  const dp = document.getElementById("domPanel");
+  dp.hidden = !DOMAINS.length;
+  document.getElementById("doms").innerHTML = DOMAINS.map(d => {
+    const ids = required.filter(x=>x.domain===d.id), k = ids.filter(x=>done[x.id]).length, sec = SECS.find(s=>s.domain===d.id);
+    return '<li><button type="button" class="dom" data-go="'+(sec?esc(sec.id):"")+'"><span class="dn">'+esc(d.short||d.name)+'<small>'+(d.label?esc(d.label):esc(DLABEL)+' '+d.id)+', '+k+' of '+ids.length+' done</small></span>'+
+      '<span class="track"><i style="--f:'+(ids.length?k/ids.length:0)+'"></i></span><span class="w">'+(d.weight!=null?WFMT(d.weight)+'%':'')+'</span></button></li>';
+  }).join("");
 }
-function renderAll(){ renderSections(); renderMeters(); }
+function renderAll(){ renderSections(); renderProgress(); }
 
 // ---------- Events ----------
-document.getElementById("sections").addEventListener("change", e => {
+function goTo(id){
+  const it = ALL.find(x=>x.id===id); if (!it) return;
+  if (filter==="done") setFilter("all");
+  openState[it.sec] = true; renderSections();
+  const li = document.querySelector('.item[data-id="'+CSS.escape(id)+'"]'); if (!li) return;
+  li.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"), 1600);
+  li.querySelector("input").focus({preventScroll:true});
+}
+document.getElementById("sections").addEventListener("change", onTick);
+document.getElementById("archive").addEventListener("change", onTick);
+function onTick(e){
   const cb = e.target.closest('input[type="checkbox"]'); if (!cb) return;
-  const id = cb.closest(".item").dataset.id;
+  const id = cb.closest(".item").dataset.id, it = ALL.find(x=>x.id===id);
+  const before = it ? SECS.find(s=>s.id===it.sec) : null, wasFull = before ? secReq(before).every(i=>done[i]) : false;
   if (cb.checked) done[id] = new Date().toISOString(); else delete done[id];
+  if (before && !wasFull && secReq(before).length && secReq(before).every(i=>done[i])) { justFinished = before.id; openState[before.id] = true; }
   const y = window.scrollY; renderAll(); window.scrollTo(0, y);
   const again = document.getElementById("cb-"+id); if (again) again.focus({preventScroll:true});
   save();
-});
-document.getElementById("meters").addEventListener("click", e => {
+}
+document.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.sec")) openState[d.id] = d.open; }, true);
+document.getElementById("next").addEventListener("click", e => { const b = e.target.closest("#goNext"); if (b) goTo(b.dataset.id); });
+document.getElementById("doms").addEventListener("click", e => {
   const b = e.target.closest("[data-go]"); if (!b || !b.dataset.go) return;
-  const el = document.getElementById(b.dataset.go); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  openState[b.dataset.go] = true; renderSections();
+  const el = document.getElementById(b.dataset.go); if (el) { el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); el.querySelector("summary").focus({preventScroll:true}); }
 });
+document.getElementById("expandAll").addEventListener("click", e => {
+  const anyClosed = [...document.querySelectorAll("#sections details.sec")].some(d=>!d.open);
+  document.querySelectorAll("#sections details.sec").forEach(d => { openState[d.id] = anyClosed; d.open = anyClosed; });
+  e.currentTarget.textContent = anyClosed ? "Collapse all" : "Expand all";
+});
+function setFilter(f){
+  filter = f;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f===f)));
+  try { localStorage.setItem(KEY+":filter", f); } catch(e){}
+  if (f !== "all") document.querySelectorAll("#sections details.sec").forEach(d => openState[d.id] = true);
+  renderSections();
+}
 document.querySelectorAll(".seg button").forEach(b => {
   b.setAttribute("aria-pressed", String(b.dataset.f===filter));
-  b.addEventListener("click", () => {
-    filter = b.dataset.f;
-    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
-    try { localStorage.setItem(KEY+":filter", filter); } catch(e){}
-    renderSections();
-  });
+  b.addEventListener("click", () => setFilter(b.dataset.f));
 });
 const resetBox = document.getElementById("resetBox");
-const showReset = () => { resetBox.innerHTML = '<button type="button" class="reset" id="resetBtn">Reset progress</button>'; };
+const showReset = () => { resetBox.innerHTML = '<button type="button" class="btn quiet" id="resetBtn">Reset progress</button>'; };
 resetBox.addEventListener("click", e => {
-  const t = e.target;
-  if (t.id==="resetBtn"){ resetBox.innerHTML = '<div class="confirm"><span>Clear every tick?</span><button type="button" class="danger" id="resetYes">Clear all</button><button type="button" id="resetNo">Cancel</button></div>'; document.getElementById("resetNo").focus(); }
-  else if (t.id==="resetYes"){ done = {}; renderAll(); save(); showReset(); }
-  else if (t.id==="resetNo"){ showReset(); }
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id==="resetBtn"){
+    const n = Object.keys(done).length;
+    resetBox.innerHTML = '<div class="confirm" role="group" aria-label="Confirm reset"><span>Clear all '+n+' tick'+(n===1?'':'s')+' in '+esc(CERT.code)+'? This can\'t be undone.</span><button type="button" class="btn" id="resetNo">Cancel</button><button type="button" class="btn danger" id="resetYes">Clear '+esc(CERT.code)+' progress</button></div>';
+    document.getElementById("resetNo").focus();
+  }
+  else if (t.id==="resetYes"){ done = {}; renderAll(); save(); showReset(); document.getElementById("resetBtn").focus(); }
+  else if (t.id==="resetNo"){ showReset(); document.getElementById("resetBtn").focus(); }
 });
+resetBox.addEventListener("keydown", e => { if (e.key==="Escape" && document.getElementById("resetNo")) { showReset(); document.getElementById("resetBtn").focus(); } });
+const bar = document.getElementById("topbar");
+addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 160), {passive:true});
 
 renderStatic();
 renderAll();

@@ -5,6 +5,8 @@ code: PMP
 name: Project Management Professional
 issuer: PMI
 category: project-management
+level: Professional
+badge: 'PMP'
 kind: exam
 confidence: source-traced
 blueprint:
