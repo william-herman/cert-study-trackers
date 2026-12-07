@@ -17,7 +17,7 @@
 </head>
 <body>
 <a class="skip-link" href="#checklist">Skip to checklist</a>
-<header class="topbar" id="topbar">
+<header class="topbar gl" id="topbar">
   <div class="page">
     <a class="logo" href="../"><img src="{{ICON}}" alt="" width="28" height="28">Cert Study Trackers</a>
     <span class="top-prog" aria-hidden="true"><span id="topCode"></span><span id="topNum"></span><span class="track"><i id="topBar"></i></span></span>
@@ -52,7 +52,7 @@
   <div class="listbar" id="checklist">
     <h2>Checklist</h2>
     <div class="listtools">
-      <div class="seg" role="group" aria-label="Show items">
+      <div class="seg gl" role="group" aria-label="Show items">
         <button type="button" data-f="all" aria-pressed="true">All</button>
         <button type="button" data-f="open" aria-pressed="false">To do</button>
         <button type="button" data-f="done" aria-pressed="false">Done</button>
@@ -68,6 +68,7 @@
     <div id="resetBox"><button type="button" class="btn quiet" id="resetBtn">Reset progress</button></div>
   </div>
   <footer class="site-foot" id="foot"></footer>
+  <div class="dock gl" id="dock" aria-hidden="true"><span class="ring" id="dRing"></span><div class="dtx"><span>Up next</span><b id="dTxt"></b></div><button type="button" class="btn primary" id="dGo" tabindex="-1">Go</button></div>
 </main>
 
 <script>
@@ -272,6 +273,11 @@ function renderProgress(){
   const next = required.find(x=>!done[x.id]);
   document.getElementById("next").innerHTML = next ? '<div><span class="lbl">Up next</span><b>'+esc(plain(next.text).slice(0,110))+'</b></div><button type="button" class="btn primary" id="goNext" data-id="'+esc(next.id)+'">Go to item</button>' : "";
   document.getElementById("next").hidden = !next;
+  const dR = document.getElementById("dRing");
+  dR.style.setProperty("--p", pct); dR.classList.toggle("full", n===total && total>0); dR.innerHTML = ring.innerHTML;
+  document.getElementById("dTxt").textContent = next ? plain(next.text) : "";
+  document.getElementById("dGo").dataset.id = next ? next.id : "";
+  syncDock();
 
   const dp = document.getElementById("domPanel");
   dp.hidden = !DOMAINS.length;
@@ -306,6 +312,19 @@ function onTick(e){
   save();
 }
 document.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.sec")) openState[d.id] = d.open; }, true);
+// ---------- Up next dock (phones): shows once the progress panel scrolls away ----------
+let heroVisible = true;
+function syncDock(){
+  const d = document.getElementById("dock"), on = !heroVisible && !!document.getElementById("dGo").dataset.id;
+  d.classList.toggle("on", on); d.setAttribute("aria-hidden", on ? "false" : "true");
+  document.getElementById("dGo").tabIndex = on ? 0 : -1;
+}
+if ("IntersectionObserver" in window) {
+  const heroWatch = new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; syncDock(); }, { rootMargin: "-72px 0px 0px 0px" });
+  heroWatch.observe(document.getElementById("ring").closest(".panel") || document.getElementById("ring"));
+}
+document.getElementById("dGo").addEventListener("click", e => { if (e.currentTarget.dataset.id) goTo(e.currentTarget.dataset.id); });
+document.body.classList.add("has-dock");
 document.getElementById("next").addEventListener("click", e => { const b = e.target.closest("#goNext"); if (b) goTo(b.dataset.id); });
 document.getElementById("doms").addEventListener("click", e => {
   const b = e.target.closest("[data-go]"); if (!b || !b.dataset.go) return;
